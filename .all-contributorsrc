@@ -1,4 +1,4 @@
-{
+    {
   "projectName": "ridgehop",
   "projectOwner": "Joaquincuevas",
   "repoType": "github",
@@ -146,6 +146,15 @@
       "contributions": [
         "research",
         "doc"
+      ]
+    },
+    {
+      "login": "aetsr",
+      "name": "aetsr",
+      "avatar_url": "https://github.com/aetsr.png",
+      "profile": "https://github.com/aetsr",
+      "contributions": [
+        "translation"
       ]
     }
   ]
