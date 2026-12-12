@@ -214,7 +214,7 @@ defecto no cambian hasta tener al menos 30. Un [job nocturno](.github/workflows/
 terreno real ([corrida](docs/launch/runs/field-reports-accuracy.json)).
 
 Verificado con los tres récords tierra-tierra de la página oficial
-[Range Tests](https://meshtastic.org/docs/overview/range-tests/) de Meshtastic ([detalle](docs/accuracy.md)):
+[Range Tests](https://meshtastic.org/docs/overview/range-tests/) de Meshtastic ([detalle](docs/accuracy.es.md)):
 
 | Récord | ridgehop vs SPLAT! (Site Planner) | Predicción de ridgehop | Realidad |
 |---|---|---|---|
