@@ -1,4 +1,4 @@
-"""Terreno Copernicus GLO-30 desde AWS Open Data, con caché local y muestreo bilineal."""
+"""Copernicus GLO-30 terrain from AWS Open Data, with a local cache and bilinear sampling."""
 
 import functools
 import logging
@@ -50,12 +50,12 @@ def _tile_name_int(la: int, lo: int) -> str:
 
 
 def tile_name(lat: float, lon: float) -> str:
-    """Nombre del tile 1°×1° que contiene el punto, p. ej. ..._S34_00_W071_00_DEM."""
+    """Name of the 1°×1° tile that contains the point, e.g. ..._S34_00_W071_00_DEM."""
     return _tile_name_int(math.floor(lat), math.floor(lon))
 
 
 def _fetch(name: str) -> Path | None:
-    """Ruta local del tile; lo descarga si falta. None si el tile no existe (océano)."""
+    """Local path of the tile; downloads it if missing. None if the tile does not exist (ocean)."""
     path = cache_dir() / f"{name}.tif"
     missing = cache_dir() / f"{name}.missing"
     if path.exists():
@@ -68,7 +68,7 @@ def _fetch(name: str) -> Path | None:
             "Run `ridgehop tiles fetch --around LAT,LON --radius KM` before going offline."
         )
     url = f"{BUCKET}/{name}/{name}.tif"
-    log.info("descargando %s", url)
+    log.info("downloading %s", url)
     try:
         with urllib.request.urlopen(url, timeout=60) as resp:
             with tempfile.NamedTemporaryFile(dir=cache_dir(), delete=False) as tmp:
@@ -76,7 +76,7 @@ def _fetch(name: str) -> Path | None:
                     tmp.write(chunk)
         os.replace(tmp.name, path)
     except urllib.error.HTTPError as e:
-        if e.code in (403, 404):  # S3 responde 403 a claves inexistentes en buckets públicos sin listado
+        if e.code in (403, 404):  # S3 answers 403 for missing keys in public buckets without listing
             missing.touch()
             return None
         raise
@@ -177,9 +177,7 @@ def clear_cache(*, older_than_days: float | None = None) -> dict:
     return {"cache_dir": str(cdir), "removed": removed, "freed_bytes": freed_bytes, "remaining": remaining}
 
 
-@functools.lru_cache(
-    maxsize=8
-)  # ponytail: ~52 MB por tile en RAM; pasar a lectura por ventanas si se cargan muchos tiles
+@functools.lru_cache(maxsize=8)  # ponytail: ~52 MB per tile in RAM; switch to windowed reads if many tiles get loaded
 def _load(name: str):
     path = _fetch(name)
     if path is None:
@@ -216,7 +214,7 @@ def _interpolate_rows(tile, rows, lons, tile_lat, tile_lon):
 
 
 def elevation(lats, lons) -> np.ndarray:
-    """Elevación (m sobre el geoide EGM2008) con interpolación bilineal; 0 en océano."""
+    """Elevation (m above the EGM2008 geoid) with bilinear interpolation; 0 over the ocean."""
     lats = np.atleast_1d(np.asarray(lats, dtype=float))
     lons = np.atleast_1d(np.asarray(lons, dtype=float))
     if np.any(np.abs(lats) > 90) or np.any(np.abs(lons) > 180):
@@ -268,7 +266,7 @@ def _distance_rad(a, b) -> float:
 
 
 def great_circle(a, b, samples: int):
-    """Puntos equiespaciados sobre el círculo máximo A→B y distancia total (m)."""
+    """Evenly spaced points along the great circle A→B, and the total distance (m)."""
     la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
     d = _distance_rad(a, b)
     if d == 0:
@@ -302,7 +300,7 @@ def _sample_count(dist_m: float, samples: int | None) -> int:
 
 
 def profile(a, b, samples: int | None = None) -> dict:
-    """Perfil de terreno A→B. Por defecto un punto cada ~30 m (resolución de GLO-30)."""
+    """Terrain profile A→B. By default one point every ~30 m (the GLO-30 resolution)."""
     d = _distance_rad(a, b)
     if d == 0:
         raise ValueError("A and B are the same point")
