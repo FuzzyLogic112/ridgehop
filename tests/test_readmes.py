@@ -17,15 +17,11 @@ def test_readme_language_switcher(readme):
     bold = [entry for entry in entries if re.fullmatch(r"\*\*[^*]+\*\*", entry)]
     assert len(bold) == 1, f"{readme.name}: expected one bold current language"
 
-    targets = [
-        match.group(1)
-        for entry in entries
-        if (match := re.fullmatch(r"\[[^\]]+\]\((README[^/()]*\.md)\)", entry))
-    ]
+    pattern = re.compile(r"\[[^\]]+\]\((README[^/()]*\.md)\)")
+    targets = [match.group(1) for entry in entries if (match := pattern.fullmatch(entry))]
     expected = {path.name for path in READMES if path != readme}
     assert readme.name not in targets, f"{readme.name}: links to itself"
-    assert set(targets) == expected, (
-        f"{readme.name}: missing {sorted(expected - set(targets))}; "
-        f"unexpected {sorted(set(targets) - expected)}"
-    )
+    missing = sorted(expected - set(targets))
+    unexpected = sorted(set(targets) - expected)
+    assert set(targets) == expected, f"{readme.name}: missing {missing}; unexpected {unexpected}"
     assert len(targets) == len(expected), f"{readme.name}: duplicate language links"
