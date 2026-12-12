@@ -147,6 +147,7 @@ um mapa HTML interativo autocontido em `~/.cache/ridgehop/maps/` e retornam `htm
 - `lorawan/US915/DR0`–`DR4` (uplink; DR5/DR6 são LR-FHSS e DR8–DR13 são só de descida).
 - `lorawan/KR920/DR0`–`DR5` (Coreia do Sul, 14 dBm de EIRP).
 - `lorawan/IN865/DR0`–`DR5` (DR7 é FSK).
+- `lorawan/AS923_1/DR0`–`DR5` … `lorawan/AS923_4/DR0`–`DR5` (`AS923_N` é o grupo N do AS923 no RP002; canais padrão 923,2/923,4, 921,4/921,6, 916,6/916,8 e 917,3/917,5 MHz; EIRP máxima de 16 dBm).
 - `meshcore/firmware_default`.
 
 Cada valor cita a fonte em [`src/ridgehop/presets.yaml`](src/ridgehop/presets.yaml). A sensibilidade usa a fórmula da

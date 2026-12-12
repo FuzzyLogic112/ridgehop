@@ -142,6 +142,7 @@ Al leer desde un equipo sin `--preset`, cada nodo usa la región y el preset de 
 - `lorawan/US915/DR0`–`DR4` (uplink; DR5/DR6 son LR-FHSS y DR8–DR13 son solo de bajada).
 - `lorawan/KR920/DR0`–`DR5` (Corea del Sur, 14 dBm de PIRE).
 - `lorawan/IN865/DR0`–`DR5` (DR7 es FSK).
+- `lorawan/AS923_1/DR0`–`DR5` … `lorawan/AS923_4/DR0`–`DR5` (`AS923_N` es el grupo N de AS923 en RP002; canales por defecto 923,2/923,4, 921,4/921,6, 916,6/916,8 y 917,3/917,5 MHz; PIRE máxima de 16 dBm).
 - `meshcore/firmware_default`.
 
 Cada valor cita su fuente en [`src/ridgehop/presets.yaml`](src/ridgehop/presets.yaml).

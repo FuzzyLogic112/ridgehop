@@ -175,6 +175,25 @@ def test_lorawan_in865_presets():
         radio.resolve("lorawan/IN865/DR7")
 
 
+# Centre of the two RP002 default channels of each AS923 group ([TTN-FP-AS923] in presets.yaml).
+AS923_GROUP_CENTRE_MHZ = {"AS923_1": 923.3, "AS923_2": 921.5, "AS923_3": 916.7, "AS923_4": 917.4}
+
+
+@pytest.mark.parametrize("region,centre", AS923_GROUP_CENTRE_MHZ.items())
+def test_lorawan_as923_presets(region, centre):
+    # RP002-1.0.4 AS923 data rates ([TTS-AS923] in presets.yaml), the same for all four groups: DR0-DR5 are SF12-SF7
+    # at 125 kHz, the data rates of the default channels.
+    drs = [radio.resolve(f"lorawan/{region}/DR{i}") for i in range(6)]
+    assert [(r["spreading_factor"], r["bandwidth_khz"]) for r in drs] == [(sf, 125) for sf in range(12, 6, -1)]
+    assert all(r["frequency_mhz"] == pytest.approx(centre) for r in drs)
+    # 16 dBm EIRP limit: 14 dBm conducted plus the 2 dBi stock antenna.
+    assert radio.data()["lorawan"]["regions"][region]["max_eirp_dbm"] == 16
+    assert all(r["tx_power_dbm"] == 14 and r["warnings"] == [] for r in drs)
+    assert any("limit of 16 dBm" in w for w in radio.resolve(f"lorawan/{region}/DR0", tx_power_dbm=16)["warnings"])
+    with pytest.raises(ValueError, match="unknown preset"):
+        radio.resolve(f"lorawan/{region}/DR7")
+
+
 def test_every_listed_preset_resolves():
     for name in radio.preset_names():
         r = radio.resolve(name)
@@ -193,7 +212,7 @@ def test_list_presets_without_filter_groups_names_by_family():
     # names only: no radio numbers, and small enough for an agent's context
     assert "frequency_mhz" not in str(res) and len(str(res)) < 3000
     m = fams["meshtastic"]
-    assert len(m["regions"]) * len(m["modem_presets"]) + 31 + 1 == res["count"]
+    assert len(m["regions"]) * len(m["modem_presets"]) + 55 + 1 == res["count"]
 
 
 @pytest.mark.parametrize("empty", [None, "", "   "])
