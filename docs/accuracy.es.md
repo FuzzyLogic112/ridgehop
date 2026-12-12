@@ -24,11 +24,11 @@ perfiles están guardados en
 
 | Récord | Documentado | Distancia de ridgehop | Pérdida ITM de ridgehop | Pérdida ITM de SPLAT! | Diferencia | Margen de ridgehop | Veredicto | Realidad |
 |---|---|---|---|---|---|---|---|---|
-| 331 km, Apeninos (IT) → Snežnik (SI) | 331 km | 330.5 km | 157.8 dB | 157.7 dB | 0.1 dB | +5.7 dB | marginal | funcionó |
-| 254 km, Hailstone Butte → West Butte (CA) | 254 km | 253.6 km | 154.5 dB | 154.2 dB | 0.3 dB | +4.0 dB | marginal | funcionó |
-| 166 km, laderas del Mt Taranaki (NZ) | 166 km | 166.0 km | 140.8 dB | 140.8 dB | 0.0 dB | +12.0 dB | reachable | funcionó |
+| XARC (Apeninos, IT) → Snežnik (SI), 868 MHz SF12/62.5 kHz | 331 km | 330.5 km | 157.8 dB | 157.9 dB | -0.05 dB | +5.7 dB | marginal | funcionó |
+| Hailstone Butte (AB, CA) → West Butte (MT, US), 915 MHz LongFast | 254 km | 253.6 km | 154.5 dB | 154.2 dB | +0.21 dB | +4.4 dB | marginal | funcionó |
+| laderas de Karioi → laderas de Taranaki (NZ), 868 MHz SF12/125 kHz | 166 km | 166.5 km | 140.0 dB | 139.9 dB | +0.15 dB | +27.5 dB | reachable | funcionó |
 
-Los tres difieren de SPLAT! en **≤ 0.8 dB**, muy por debajo de la tolerancia de 6 dB. Las tres
+Los tres difieren de SPLAT! en **≤ 0.21 dB**, muy por debajo de la tolerancia de 6 dB. Las tres
 predicciones son positivas (ningún falso «unreachable»). Los dos récords más largos salen
 `marginal`: solo unos pocos dB por encima de la sensibilidad. Eso encaja con enlaces que
 fueron intentos de récord al límite de lo que funciona.
