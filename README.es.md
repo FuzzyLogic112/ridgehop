@@ -7,6 +7,8 @@
 [![Licencia: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.10–3.13](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue.svg)](pyproject.toml)
 [![Good first issues](https://img.shields.io/github/issues/Joaquincuevas/ridgehop/good%20first%20issue?color=7057ff&label=good%20first%20issues)](https://github.com/Joaquincuevas/ridgehop/labels/good%20first%20issue)
+[![first-timers-only](https://img.shields.io/badge/first--timers--only-friendly-blue.svg)](https://github.com/Joaquincuevas/ridgehop/labels/first-timers-only)
+[![GitHub contributors](https://img.shields.io/github/contributors/Joaquincuevas/ridgehop)](https://github.com/Joaquincuevas/ridgehop/graphs/contributors)
 [![Validated on 16 reports (preliminary)](https://img.shields.io/badge/validated%20on-16%20reports%20%28preliminary%29-yellow)](docs/accuracy-report.md)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
@@ -40,6 +42,9 @@ Abre un mapa interactivo directo en tu navegador — cada uno es un solo archivo
 ridgehop es nuevo y se construye en abierto. **Cuentan el código, la documentación, las traducciones, los presets y los
 reportes de enlaces reales** (usa la plantilla [Add your region](https://github.com/Joaquincuevas/ridgehop/issues/new?template=add_region.yml) para proponer un enlace en `docs/atlas/cases.yaml`), y cada persona que aporta aparece en la [tabla de contribuidores](#contribuidores).
 
+- 🐣 ¿Tu primer PR? Los [issues first-timers-only](https://github.com/Joaquincuevas/ridgehop/labels/first-timers-only) están
+  reservados para ti (uno por persona), y [tu primera contribución en 10 minutos](CONTRIBUTING.md#your-first-contribution-in-10-minutes)
+  (en inglés) solo necesita un navegador.
 - 🟢 [Good first issues](https://github.com/Joaquincuevas/ridgehop/labels/good%20first%20issue): cada uno dice qué
   archivos tocar, el criterio de aceptación y una pista. Comenta "I'd like to take this" y queda asignado a ti; si
   pasan 14 días sin actividad, se libera.

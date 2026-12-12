@@ -59,6 +59,7 @@ Want to help with something here? Comment on the issue. Items marked 🟢 are go
 - [x] Claims released after 14 days without activity, welcome for first-time contributors
 - [x] Contributors table checked against the CHANGELOG for every kind of contribution
 - [x] Weekly report in a pinned issue: open PRs, unanswered issues, time to first review
+- [x] "Your first contribution in 10 minutes" (browser only), preset and translation issue forms, `first-timers-only` issues
 
 ## Next: v0.4, more radios and regions, and docs for newcomers
 

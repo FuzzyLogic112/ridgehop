@@ -7,6 +7,8 @@
 [![Licença: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.10–3.13](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue.svg)](pyproject.toml)
 [![Good first issues](https://img.shields.io/github/issues/Joaquincuevas/ridgehop/good%20first%20issue?color=7057ff&label=good%20first%20issues)](https://github.com/Joaquincuevas/ridgehop/labels/good%20first%20issue)
+[![first-timers-only](https://img.shields.io/badge/first--timers--only-friendly-blue.svg)](https://github.com/Joaquincuevas/ridgehop/labels/first-timers-only)
+[![GitHub contributors](https://img.shields.io/github/contributors/Joaquincuevas/ridgehop)](https://github.com/Joaquincuevas/ridgehop/graphs/contributors)
 [![Validated on 16 reports (preliminary)](https://img.shields.io/badge/validated%20on-16%20reports%20%28preliminary%29-yellow)](docs/accuracy-report.md)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
@@ -41,6 +43,9 @@ Abra um mapa interativo direto no navegador — cada um é um único arquivo HTM
 O ridgehop é novo e é construído de forma aberta. **Código, documentação, traduções, presets e relatos de enlaces reais
 contam** (use o modelo [Add your region](https://github.com/Joaquincuevas/ridgehop/issues/new?template=add_region.yml) para propor um enlace em `docs/atlas/cases.yaml`), e cada pessoa que contribui entra na [tabela de contribuidores](#contribuidores).
 
+- 🐣 Seu primeiro PR? As [issues first-timers-only](https://github.com/Joaquincuevas/ridgehop/labels/first-timers-only) são
+  reservadas para você (uma por pessoa), e [sua primeira contribuição em 10 minutos](CONTRIBUTING.md#your-first-contribution-in-10-minutes)
+  (em inglês) só precisa de um navegador.
 - 🟢 [Good first issues](https://github.com/Joaquincuevas/ridgehop/labels/good%20first%20issue): cada uma diz quais
   arquivos mexer, o critério de aceite e uma dica. Comente "I'd like to take this" e ela fica atribuída a você; depois
   de 14 dias sem atividade, ela é liberada.

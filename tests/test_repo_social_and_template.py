@@ -35,3 +35,25 @@ def test_add_region_issue_template_points_to_atlas_yaml():
     assert "docs/atlas/cases.yaml" in raw
     ids = {item.get("id") for item in tpl["body"] if "id" in item}
     assert {"region", "name", "point_a", "point_b", "preset", "source"}.issubset(ids)
+
+
+def test_issue_forms_parse_and_have_required_fields():
+    forms = sorted((ROOT / ".github/ISSUE_TEMPLATE").glob("*.yml"))
+    names = {f.stem for f in forms}
+    assert {"bug_report", "preset", "translation"}.issubset(names)
+    for form in forms:
+        if form.name == "config.yml":
+            continue
+        tpl = yaml.safe_load(form.read_text(encoding="utf-8"))
+        assert tpl["name"] and tpl["description"], form.name
+        assert isinstance(tpl["body"], list) and tpl["body"], form.name
+        ids = [item["id"] for item in tpl["body"] if "id" in item]
+        assert len(ids) == len(set(ids)), form.name
+
+
+def test_welcome_workflow_links_first_contribution_walkthrough():
+    workflow = (ROOT / ".github/workflows/welcome.yml").read_text(encoding="utf-8")
+    contributing = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
+    assert "actions/first-interaction@" in workflow
+    assert "CONTRIBUTING.md#your-first-contribution-in-10-minutes" in workflow
+    assert "## Your first contribution in 10 minutes" in contributing
