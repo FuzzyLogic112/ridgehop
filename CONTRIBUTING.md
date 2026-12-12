@@ -4,6 +4,28 @@ Thanks for helping! ridgehop answers "will this LoRa link reach, and if not, whe
 a real propagation model. Code, docs, translations, presets and **field measurements** all count, and every kind of
 contribution goes in the contributors table in the README.
 
+## Your first contribution in 10 minutes
+
+Never sent a pull request? Start here. Translation, docs and preset issues need nothing installed: you do everything
+in the browser, and CI runs the checks for you.
+
+1. **Pick an issue.** Open the
+   [first-timers-only](https://github.com/Joaquincuevas/ridgehop/labels/first-timers-only) list (reserved for people
+   with no merged PR here yet), or [good first issues](https://github.com/Joaquincuevas/ridgehop/labels/good%20first%20issue)
+   if that list is empty. Comment *"I'd like to take this"* and it is assigned to you. One first-timers-only issue per
+   person, so there are some left for the next newcomer.
+2. **Open the file in the browser.** Click the file named under "Files to touch", then the pencil icon (or press `.`
+   for the web editor). GitHub forks the repository for you.
+3. **Make the change** the issue describes. Keep commands, file names and links exactly as they are.
+4. **Commit.** Click "Commit changes…" (on your fork GitHub may call it "Propose changes") and write a short
+   [Conventional Commits](https://www.conventionalcommits.org/) message, e.g. `docs: translate CONTRIBUTING to
+   French`. GitHub puts it on a new branch of your fork.
+5. **Open the pull request.** GitHub offers it right after the commit. Write `Closes #N` (the issue number) in the
+   description and submit. CI runs Ruff and the offline tests; if something fails, the log says what, and we help in
+   the PR.
+
+Issues that change Python code or tests are easier with a local setup: follow the next section.
+
 ## From zero to your first PR in 15 minutes
 
 The commands below take **16 seconds** on a machine with nothing installed (measured from a clean clone with an empty
@@ -104,7 +126,10 @@ server.py ── 6 tools: elevation_profile · link_check · suggest_repeater ·
   Open a [field report issue](https://github.com/Joaquincuevas/ridgehop/issues/new?template=field_data.yml) or add a
   JSON file as described in [docs/field-reports.md](docs/field-reports.md). This is the most valuable thing for
   calibrating ridgehop.
-- **Translations** of the README (Spanish exists; Portuguese and German are open issues).
+- **Translations.** Spanish and Brazilian Portuguese READMEs exist; open
+  [translation issues](https://github.com/Joaquincuevas/ridgehop/labels/translation) cover CONTRIBUTING, the field
+  report guide and more languages. No issue for your language? Use the
+  [translation form](https://github.com/Joaquincuevas/ridgehop/issues/new?template=translation.yml).
 - **Preset checks.** Is your region right? Every value in `presets.yaml` cites a source you can verify.
 
 ### PR templates

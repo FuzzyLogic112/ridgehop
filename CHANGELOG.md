@@ -85,6 +85,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - Weekly report in a pinned issue, updated every Monday by `.github/workflows/weekly-report.yml` with only
   `GITHUB_TOKEN`: `scripts/weekly_report.sh` now also lists open PRs, time to first review, unanswered issues (bot
   replies don't count) and good first issues missing a section.
+- First-timers onboarding: a `first-timers-only` label for people with no merged PR yet, "Your first contribution in
+  10 minutes" in CONTRIBUTING (browser only, nothing to install), issue forms for presets and translations, and
+  first-timers-only and GitHub contributors badges in the three READMEs. The welcome message links the walkthrough.
 - `typecheck` CI job: pyright (pinned, basic mode, settings in `pyproject.toml`) over `src/`, with the errors it found fixed (#45, @ktwu1997).
 
 ### Changed

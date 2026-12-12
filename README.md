@@ -9,6 +9,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.10–3.13](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue.svg)](pyproject.toml)
 [![Good first issues](https://img.shields.io/github/issues/Joaquincuevas/ridgehop/good%20first%20issue?color=7057ff&label=good%20first%20issues)](https://github.com/Joaquincuevas/ridgehop/labels/good%20first%20issue)
+[![first-timers-only](https://img.shields.io/badge/first--timers--only-friendly-blue.svg)](https://github.com/Joaquincuevas/ridgehop/labels/first-timers-only)
+[![GitHub contributors](https://img.shields.io/github/contributors/Joaquincuevas/ridgehop)](https://github.com/Joaquincuevas/ridgehop/graphs/contributors)
 [![Validated on 16 reports (preliminary)](https://img.shields.io/badge/validated%20on-16%20reports%20%28preliminary%29-yellow)](docs/accuracy-report.md)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
@@ -43,6 +45,9 @@ Open an interactive map directly in your browser — each is a single self-conta
 ridgehop is young and built in the open. **Code, docs, translations, presets and real-world link reports all count** (use the [Add your region](https://github.com/Joaquincuevas/ridgehop/issues/new?template=add_region.yml) issue template to propose a link for `docs/atlas/cases.yaml`),
 and every contributor goes in the [table below](#contributors).
 
+- 🐣 First PR ever? [First-timers-only issues](https://github.com/Joaquincuevas/ridgehop/labels/first-timers-only) are
+  reserved for you (one each), and [your first contribution in 10 minutes](CONTRIBUTING.md#your-first-contribution-in-10-minutes)
+  needs nothing but a browser.
 - 🟢 [Good first issues](https://github.com/Joaquincuevas/ridgehop/labels/good%20first%20issue): each one lists the
   files to touch, acceptance criteria and a hint. Comment "I'd like to take this" and it is assigned to you; claims
   with no activity for 14 days are released.
