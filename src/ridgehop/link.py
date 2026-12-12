@@ -122,6 +122,7 @@ def link_check(
     height_b_m: float = 2.0,
     samples: int | None = None,
     clutter: bool = False,
+    svg: bool = False,
 ) -> dict:
     _check_height(height_a_m, "height_a_m")
     _check_height(height_b_m, "height_b_m")
@@ -191,4 +192,8 @@ def link_check(
     }
     if clutter_info is not None:
         out["clutter"] = clutter_info
+    if svg:
+        from ridgehop import chart  # chart -> viewer -> link: imported here to avoid the cycle
+
+        out["svg_path"] = str(chart.write_link_svg(a, b, prof, out))
     return out

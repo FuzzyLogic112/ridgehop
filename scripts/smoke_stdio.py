@@ -51,8 +51,10 @@ async def main(spec: str) -> int:
         assert len(p["elevations_m"]) == 50 and 9 < p["distance_km"] < 10, p
         print(f"elevation_profile: {p['distance_km']:.2f} km, highest point {p['highest_point']['elevation_m']:.0f} m")
 
-        r = await call(session, "link_check", {"a": SAN_CRISTOBAL, "b": MANQUEHUE, "preset": ANZ, "height_a_m": 10})
-        assert r["verdict"] == "reachable" and Path(r["html_path"]).exists(), r
+        r = await call(
+            session, "link_check", {"a": SAN_CRISTOBAL, "b": MANQUEHUE, "preset": ANZ, "height_a_m": 10, "svg": True}
+        )
+        assert r["verdict"] == "reachable" and Path(r["html_path"]).exists() and Path(r["svg_path"]).exists(), r
         assert 0 <= r["bearing_a_to_b_deg"] < 360 and 0 <= r["bearing_b_to_a_deg"] < 360, r
         print(f"link_check: {r['summary']}")
 
