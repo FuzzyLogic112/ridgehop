@@ -339,7 +339,7 @@ Há templates de PR para presets, casos do atlas, relatos de campo e traduções
     <tr>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/pkray2012"><img src="https://github.com/pkray2012.png?size=80" width="80px" height="80px" alt="Pradipta Ray"/><br /><sub><b>Pradipta Ray</b></sub></a><br /><a href="#translation-pkray2012" title="Translation">🌍</a></td>
           <td align="center" valign="top" width="14.28%"><a href="https://github.com/lumen482"><img src="https://github.com/lumen482.png?size=80" width="80px" height="80px" alt="lumen482"/><br /><sub><b>lumen482</b></sub></a><br /><a href="https://github.com/Joaquincuevas/ridgehop/commits?author=lumen482" title="Code">💻</a> <a href="https://github.com/Joaquincuevas/ridgehop/commits?author=lumen482" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/priyanshiranawat15"><img src="https://github.com/priyanshiranawat15.png?size=80" width="80px" height="80px" alt="priyanshiranawat15"/><br /><sub><b>priyanshiranawat15</b></sub></a><br /><a href="#translation-priyanshiranawat15" title="Translation">🌍</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/priyanshiranawat15"><img src="https://github.com/priyanshiranawat15.png?size=80" width="80px" height="80px" alt="priyanshiranawat15"/><br /><sub><b>priyanshiranawat15</b></sub></a><br /><a href="#translation-priyanshiranawat15" title="Translation">🌍</a> <a href="#data-priyanshiranawat15" title="Data">🔣</a></td>
     </tr>
   </tbody>
 </table>
