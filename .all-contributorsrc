@@ -147,6 +147,15 @@
         "research",
         "doc"
       ]
+    },
+    {
+      "login": "pkray2012",
+      "name": "Pradipta Ray",
+      "avatar_url": "https://github.com/pkray2012.png",
+      "profile": "https://github.com/pkray2012",
+      "contributions": [
+        "translation"
+      ]
     }
   ]
 }
