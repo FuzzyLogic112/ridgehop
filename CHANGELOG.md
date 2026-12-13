@@ -102,6 +102,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
   say multi-hop chains are planned (they shipped in v0.1).
 - The library API is `check_link`, `suggest_repeater`, `coverage_map` and `check_mesh`, so `ridgehop.coverage` and
   `ridgehop.mesh` stay the modules of the same name.
+- `terrain.py` docstrings, comments and its tile download log message (`downloading %s`) are in English (#54, @ktwu1997).
 
 ### Fixed
 - A typo in `--preset` or in `ridgehop presets --region` now suggests the closest names via `difflib` (for example
