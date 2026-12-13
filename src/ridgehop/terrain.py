@@ -12,6 +12,7 @@ from pathlib import Path
 
 import numpy as np
 import rasterio
+from numpy.typing import ArrayLike
 
 log = logging.getLogger(__name__)
 
@@ -213,7 +214,7 @@ def _interpolate_rows(tile, rows, lons, tile_lat, tile_lon):
     return left * (1 - fx) + right * fx
 
 
-def elevation(lats, lons) -> np.ndarray:
+def elevation(lats: ArrayLike, lons: ArrayLike) -> np.ndarray:
     """Elevation (m above the EGM2008 geoid) with bilinear interpolation; 0 over the ocean."""
     lats = np.atleast_1d(np.asarray(lats, dtype=float))
     lons = np.atleast_1d(np.asarray(lons, dtype=float))
@@ -265,7 +266,7 @@ def _distance_rad(a, b) -> float:
     return 2 * math.asin(math.sqrt(min(h, 1.0)))
 
 
-def great_circle(a, b, samples: int):
+def great_circle(a: tuple[float, float], b: tuple[float, float], samples: int) -> tuple[np.ndarray, np.ndarray, float]:
     """Evenly spaced points along the great circle A→B, and the total distance (m)."""
     la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
     d = _distance_rad(a, b)
@@ -282,7 +283,7 @@ def great_circle(a, b, samples: int):
     return lats, lons, d * EARTH_RADIUS_M
 
 
-def bearing_deg(a, b) -> float:
+def bearing_deg(a: tuple[float, float], b: tuple[float, float]) -> float:
     """Initial great-circle bearing from A to B, clockwise from true north."""
     lat_a, lon_a, lat_b, lon_b = map(math.radians, (*a, *b))
     delta_lon = lon_b - lon_a
@@ -299,7 +300,7 @@ def _sample_count(dist_m: float, samples: int | None) -> int:
     return samples
 
 
-def profile(a, b, samples: int | None = None) -> dict:
+def profile(a: tuple[float, float], b: tuple[float, float], samples: int | None = None) -> dict:
     """Terrain profile A→B. By default one point every ~30 m (the GLO-30 resolution)."""
     d = _distance_rad(a, b)
     if d == 0:
