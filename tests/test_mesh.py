@@ -5,6 +5,7 @@ import json
 import re
 import sys
 import types
+from pathlib import Path
 
 import pytest
 
@@ -86,6 +87,11 @@ def test_numeric_heights_are_accepted():
 def test_height_range_check_is_kept(height):
     with pytest.raises(ValueError, match=r"node 1 height_m must be between 0 and 3000"):
         mesh.normalize([{"lat": 0, "lon": 0, "height_m": height}])
+
+
+def test_csv_example_matches_json_example():
+    examples = Path(__file__).parent.parent / "examples"
+    assert mesh.load(examples / "santiago-mesh.csv") == mesh.load(examples / "santiago-mesh.json")
 
 
 def test_profile_cache_is_symmetric_and_batched(monkeypatch):

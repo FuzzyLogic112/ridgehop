@@ -121,6 +121,8 @@ uvx ridgehop mesh examples/santiago-mesh.json --plan --max-new 3 --explain
 uvx --from 'ridgehop[meshtastic]' ridgehop mesh --port /dev/ttyUSB0   # read the node positions from your own radio
 ```
 
+The same nodes as CSV: [examples/santiago-mesh.csv](examples/santiago-mesh.csv).
+
 ![ridgehop mesh on eight nodes around Santiago](docs/demo/mesh.gif)
 
 Nodes come from a JSON or CSV file (`name, lat, lon`, optional `height_m` and `preset`; `latitude`, `longitude`
