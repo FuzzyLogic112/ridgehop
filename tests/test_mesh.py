@@ -4,6 +4,7 @@ import csv
 import json
 import sys
 import types
+from pathlib import Path
 
 import pytest
 
@@ -57,6 +58,11 @@ def test_missing_coordinate_reports_one_based_node_index(tmp_path, kind):
     path = _write_nodes(tmp_path, rows, kind)
     with pytest.raises(ValueError, match=r"node 2: needs numeric lat and lon"):
         mesh.load(path)
+
+
+def test_csv_example_matches_json_example():
+    examples = Path(__file__).parent.parent / "examples"
+    assert mesh.load(examples / "santiago-mesh.csv") == mesh.load(examples / "santiago-mesh.json")
 
 
 def test_profile_cache_is_symmetric_and_batched(monkeypatch):
