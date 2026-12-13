@@ -40,7 +40,13 @@ def _node(raw: dict, i: int) -> dict:
     if not (-90 <= lat <= 90 and -180 <= lon <= 180):
         raise ValueError(f"node {i + 1}: lat/lon out of range")
     h = row.get("height_m")
-    h = 2.0 if h in (None, "") else float(h)
+    if h in (None, ""):
+        h = 2.0
+    else:
+        try:
+            h = float(h)
+        except (TypeError, ValueError) as e:
+            raise ValueError(f"node {i + 1}: height_m must be a number, got {h!r}") from e
     link._check_height(h, f"node {i + 1} height_m")
     return {
         "name": str(row.get("name") or f"node{i + 1}"),
