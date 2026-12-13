@@ -1,5 +1,6 @@
 """Radio presets: turn a preset name plus explicit overrides into the numbers a link check needs."""
 
+import difflib
 import functools
 import math
 from importlib.resources import files
@@ -106,10 +107,18 @@ def _base(preset: str) -> dict:
             return {k: p[k] for k in ("frequency_mhz", "sf", "bw_khz", "tx_power_dbm")}
     except KeyError:
         pass
-    raise ValueError(
-        f"unknown preset '{preset}'. Examples: meshtastic/US/LONG_FAST, meshtastic/EU_868/MEDIUM_FAST, "
-        "lorawan/AU915/DR2, meshcore/firmware_default"
-    )
+    msg = f"unknown preset '{preset}'."
+    names = preset_names()
+    by_upper = {n.upper(): n for n in names}
+    matches = difflib.get_close_matches(preset.strip().upper(), list(by_upper), n=3)
+    if matches:
+        msg += f" Did you mean: {', '.join(by_upper[m] for m in matches)}?"
+    else:
+        msg += (
+            " Examples: meshtastic/US/LONG_FAST, meshtastic/EU_868/MEDIUM_FAST, "
+            "lorawan/AU915/DR2, meshcore/firmware_default"
+        )
+    raise ValueError(msg)
 
 
 def resolve(

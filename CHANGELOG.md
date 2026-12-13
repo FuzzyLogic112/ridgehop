@@ -94,6 +94,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
   `ridgehop.mesh` stay the modules of the same name.
 
 ### Fixed
+- A typo in `--preset` or in `ridgehop presets --region` now suggests the closest names via `difflib` (for example
+  `meshtastic/EU868/LONG_FAST` suggests `meshtastic/EU_868/LONG_FAST`, and `--region anx` suggests `ANZ`), keeping
+  the examples for nonsense input (#176, @flaviomartil).
 - `ridgehop evaluate` rounds its numbers to 6 decimals, so the nightly accuracy run no longer fails on float noise
   between machines (around 1e-10 dB). Verdicts, confusion matrices and calibration use the rounded margin, so they
   match the published rows.

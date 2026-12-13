@@ -82,6 +82,20 @@ def test_unknown_preset(bad):
         radio.resolve(bad)
 
 
+def test_unknown_preset_suggests_close_names():
+    with pytest.raises(ValueError, match=r"Did you mean: meshtastic/EU_868/LONG_FAST"):
+        radio.resolve("meshtastic/EU868/LONG_FAST")
+    with pytest.raises(ValueError, match=r"Did you mean: .*ANZ"):
+        radio.resolve("meshtastic/ANX/LONG_FAST")
+    # Up to three suggestions, and nonsense keeps the examples instead.
+    with pytest.raises(ValueError) as e:
+        radio.resolve("meshtastic/EU868/LONG_FAST")
+    suggestions = e.value.args[0].split("Did you mean: ")[1].rstrip("?").split(", ")
+    assert 1 <= len(suggestions) <= 3
+    with pytest.raises(ValueError, match="Examples: meshtastic/US/LONG_FAST"):
+        radio.resolve("foo")
+
+
 def test_lorawan_us915_presets():
     # RP002-1.0.4 uplink table ([TTS-US915] in presets.yaml): DR0-DR3 on the 125 kHz channels, DR4 on the 500 kHz
     # channel. DR5/DR6 are LR-FHSS and DR8-DR13 are downlink-only, so they are not uplink presets.
