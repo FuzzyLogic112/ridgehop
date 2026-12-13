@@ -121,6 +121,12 @@ def test_rejects_bad_max_repeaters():
         repeater.suggest_repeater(PROVIDENCIA, LO_BARNECHEA, ANZ, max_repeaters=5)
 
 
+def test_rejects_empty_candidates_before_terrain(monkeypatch):
+    monkeypatch.setattr(terrain, "profile", lambda *a, **k: pytest.fail("no terrain"))
+    with pytest.raises(ValueError, match="candidates must not be empty"):
+        repeater.suggest_repeater((0, 0), (0, 0.1), candidates=[])
+
+
 def test_grid_visibility_prefers_exposed_peak_over_shadowed_cell():
     z = np.full((15, 15), 100.0)
     z[10, 10] = 150.0  # exposed peak

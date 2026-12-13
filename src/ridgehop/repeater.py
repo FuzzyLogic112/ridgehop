@@ -237,11 +237,11 @@ def suggest_repeater(
         raise ValueError("max_results must be between 1 and 20")
     if not 1 <= max_repeaters <= MAX_REPEATERS:
         raise ValueError(f"max_repeaters must be between 1 and {MAX_REPEATERS}")
+    if candidates is not None and not candidates:
+        raise ValueError("candidates must not be empty")
 
     direct = link.evaluate(terrain.profile(a, b), r, height_a_m, height_b_m)
     if candidates is not None:
-        if not candidates:
-            raise ValueError("candidates must not be empty")
         items = []
         for idx, c in enumerate(candidates):
             h_c = repeater_height_m if c.get("height_m") is None else float(c["height_m"])
