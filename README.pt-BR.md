@@ -12,7 +12,7 @@
 [![Validated on 16 reports (preliminary)](https://img.shields.io/badge/validated%20on-16%20reports%20%28preliminary%29-yellow)](docs/accuracy-report.md)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-16-orange.svg?style=flat-square)](#contributors-)
+[![All Contributors](https://img.shields.io/badge/all_contributors-17-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 
 **Will your LoRa link reach? If not, where to hop.**
@@ -44,8 +44,8 @@ O ridgehop é novo e é construído de forma aberta. **Código, documentação, 
 contam** (use o modelo [Add your region](https://github.com/Joaquincuevas/ridgehop/issues/new?template=add_region.yml) para propor um enlace em `docs/atlas/cases.yaml`), e cada pessoa que contribui entra na [tabela de contribuidores](#contribuidores).
 
 - 🐣 Seu primeiro PR? As [issues first-timers-only](https://github.com/Joaquincuevas/ridgehop/labels/first-timers-only) são
-  reservadas para você (uma por pessoa), e [sua primeira contribuição em 10 minutos](CONTRIBUTING.md#your-first-contribution-in-10-minutes)
-  (em inglês) só precisa de um navegador.
+  reservadas para você (uma por pessoa), e [sua primeira contribuição em 10 minutos](CONTRIBUTING.pt-BR.md#sua-primeira-contribuicao-em-10-minutos)
+  só precisa de um navegador.
 - 🟢 [Good first issues](https://github.com/Joaquincuevas/ridgehop/labels/good%20first%20issue): cada uma diz quais
   arquivos mexer, o critério de aceite e uma dica. Comente "I'd like to take this" e ela fica atribuída a você; depois
   de 14 dias sem atividade, ela é liberada.
@@ -339,6 +339,7 @@ Há templates de PR para presets, casos do atlas, relatos de campo e traduções
     <tr>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/pkray2012"><img src="https://github.com/pkray2012.png?size=80" width="80px" height="80px" alt="Pradipta Ray"/><br /><sub><b>Pradipta Ray</b></sub></a><br /><a href="#translation-pkray2012" title="Translation">🌍</a></td>
           <td align="center" valign="top" width="14.28%"><a href="https://github.com/lumen482"><img src="https://github.com/lumen482.png?size=80" width="80px" height="80px" alt="lumen482"/><br /><sub><b>lumen482</b></sub></a><br /><a href="https://github.com/Joaquincuevas/ridgehop/commits?author=lumen482" title="Code">💻</a> <a href="https://github.com/Joaquincuevas/ridgehop/commits?author=lumen482" title="Tests">⚠️</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/priyanshiranawat15"><img src="https://github.com/priyanshiranawat15.png?size=80" width="80px" height="80px" alt="priyanshiranawat15"/><br /><sub><b>priyanshiranawat15</b></sub></a><br /><a href="#translation-priyanshiranawat15" title="Translation">🌍</a></td>
     </tr>
   </tbody>
 </table>
