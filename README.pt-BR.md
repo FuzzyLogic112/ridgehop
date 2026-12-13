@@ -12,7 +12,7 @@
 [![Validated on 16 reports (preliminary)](https://img.shields.io/badge/validated%20on-16%20reports%20%28preliminary%29-yellow)](docs/accuracy-report.md)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-18-orange.svg?style=flat-square)](#contributors-)
+[![All Contributors](https://img.shields.io/badge/all_contributors-19-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 
 **Will your LoRa link reach? If not, where to hop.**
@@ -341,6 +341,7 @@ Há templates de PR para presets, casos do atlas, relatos de campo e traduções
           <td align="center" valign="top" width="14.28%"><a href="https://github.com/lumen482"><img src="https://github.com/lumen482.png?size=80" width="80px" height="80px" alt="lumen482"/><br /><sub><b>lumen482</b></sub></a><br /><a href="https://github.com/Joaquincuevas/ridgehop/commits?author=lumen482" title="Code">💻</a> <a href="https://github.com/Joaquincuevas/ridgehop/commits?author=lumen482" title="Tests">⚠️</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/priyanshiranawat15"><img src="https://github.com/priyanshiranawat15.png?size=80" width="80px" height="80px" alt="priyanshiranawat15"/><br /><sub><b>priyanshiranawat15</b></sub></a><br /><a href="#translation-priyanshiranawat15" title="Translation">🌍</a> <a href="#data-priyanshiranawat15" title="Data">🔣</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/aarithooda"><img src="https://github.com/aarithooda.png?size=80" width="80px" height="80px" alt="aarithooda"/><br /><sub><b>aarithooda</b></sub></a><br /><a href="https://github.com/Joaquincuevas/ridgehop/commits?author=aarithooda" title="Code">💻</a> <a href="https://github.com/Joaquincuevas/ridgehop/commits?author=aarithooda" title="Tests">⚠️</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/amirplop"><img src="https://github.com/amirplop.png?size=80" width="80px" height="80px" alt="amirplop"/><br /><sub><b>amirplop</b></sub></a><br /><a href="https://github.com/Joaquincuevas/ridgehop/commits?author=amirplop" title="Tests">⚠️</a></td>
     </tr>
   </tbody>
 </table>
