@@ -80,11 +80,17 @@ def _base(preset: str) -> dict:
     kind = parts[0].lower()
     try:
         if kind == "meshtastic" and len(parts) == 3:
-            region = d["meshtastic"]["regions"][parts[1].upper()]
-            modem = d["meshtastic"]["modem_presets"][parts[2].upper()]
+            region_name, modem_name = parts[1].upper(), parts[2].upper()
+            canonical = {}
+            if region_name not in d["meshtastic"]["regions"]:  # a country code, e.g. CL -> ANZ
+                region_name = d["meshtastic"]["country_aliases"][region_name]
+                canonical = {"preset": f"meshtastic/{region_name}/{modem_name}"}
+            region = d["meshtastic"]["regions"][region_name]
+            modem = d["meshtastic"]["modem_presets"][modem_name]
             wide = region.get("wide_lora", False)
             bw = modem.get("bw_wide_khz", modem["bw_khz"]) if wide else modem["bw_khz"]
             return {
+                **canonical,
                 "frequency_mhz": (region["freq_start_mhz"] + region["freq_end_mhz"]) / 2,
                 "sf": modem["sf"],
                 "bw_khz": bw,
@@ -136,7 +142,7 @@ def resolve(
     base = _base(name)
     dflt = data()["defaults"]
     r = {
-        "preset": name,
+        "preset": base.get("preset", name),
         "frequency_mhz": base["frequency_mhz"] if freq_mhz is None else freq_mhz,
         "spreading_factor": base["sf"],
         "bandwidth_khz": base["bw_khz"],

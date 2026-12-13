@@ -4,6 +4,8 @@
 #   meshtastic/<REGION>/<MODEM_PRESET>   e.g. meshtastic/US/LONG_FAST, meshtastic/ANZ/MEDIUM_FAST
 #   lorawan/<REGION>/<DR>                e.g. lorawan/AU915/DR2
 #   meshcore/<NAME>                      e.g. meshcore/firmware_default
+#   A country code (ISO 3166-1 alpha-2) also works as a Meshtastic region, e.g. meshtastic/CL/LONG_FAST is
+#   meshtastic/ANZ/LONG_FAST: see meshtastic.country_aliases.
 #
 # Sources:
 #   [MT-FW-REGION] meshtastic/firmware, src/mesh/RadioInterface.cpp, regions[] (RDEF: freq_start, freq_end,
@@ -15,6 +17,9 @@
 #                  src/mesh/SX126xInterface.cpp: SX126X_MAX_POWER 22 (dBm). Default TX = min(power_limit, 22).
 #   [MT-DOCS-LB]   meshtastic/meshtastic docs/about/overview/radio-settings.mdx, preset table "Link Budget"
 #                  (22 dBm TX, 0 dBi antennas, from the Semtech LoRa calculator).
+#   [MT-DOCS-COUNTRY] meshtastic/meshtastic docs/configuration/region-by-country.mdx, the country -> LoRa Region
+#                  tables (the ITU amateur-radio table is by ITU region, not country, so it is not used). Read at
+#                  commit 632d9a95 (2026-12-10; read 2026-12-13; the file last changed in 738fc3b6, 2026-10-09).
 #   [SEMTECH-SNR]  Semtech SX1276/77/78/79 datasheet: minimum demodulation SNR per spreading factor.
 #   [SENS]         sensitivity = -174 + 10*log10(BW_Hz) + noise_figure + snr_limit(SF). With noise_figure = 6.5 dB
 #                  this reproduces all nine rows of [MT-DOCS-LB] exactly (tests/test_radio.py).
@@ -135,6 +140,72 @@ meshtastic:
     NARROW_SLOW:   {sf: 8,  bw_khz: 62.5, cr: 6}
     TINY_FAST:     {sf: 7,  bw_khz: 15.6, cr: 5}
     TINY_SLOW:     {sf: 8,  bw_khz: 15.6, cr: 6}
+
+  # Country code (ISO 3166-1 alpha-2) -> region, used when the name's region part is not a region above. Not
+  # listed as preset names of their own. Where a country lists two regions, the alias takes the one that is not
+  # a 433 MHz band, then the one named after the country, then the first listed; the other is in the comment.
+  country_aliases:           # [MT-DOCS-COUNTRY]
+    AL: EU_868   # Albania; also EU_433
+    AR: ANZ      # Argentina
+    AU: ANZ      # Australia
+    AT: EU_868   # Austria; also EU_433
+    BE: EU_868   # Belgium; also EU_433
+    BA: EU_868   # Bosnia-Herzegowina; also EU_433
+    BR: BR_902   # Brazil; also ANZ
+    BG: EU_868   # Bulgaria; also EU_433
+    CA: US       # Canada
+    CN: CN       # China
+    CL: ANZ      # Chile
+    CO: ANZ      # Colombia
+    HR: EU_868   # Croatia; also EU_433
+    CY: EU_868   # Cyprus; also EU_433
+    CZ: EU_868   # Czech Republic; also EU_433
+    DK: EU_868   # Denmark; also EU_433
+    EC: ANZ      # Ecuador
+    EE: EU_868   # Estonia; also EU_433
+    FR: EU_868   # France; also EU_433
+    FI: EU_868   # Finland; also EU_433
+    DE: EU_868   # Germany; also EU_433
+    GR: EU_868   # Greece; also EU_433
+    HU: EU_868   # Hungary; also EU_433
+    IN: IN       # India
+    ID: SG_923   # Indonesia
+    IE: EU_868   # Ireland; also EU_433
+    IT: EU_868   # Italy; also EU_433
+    JP: JP       # Japan
+    KZ: KZ_863   # Kazakhstan; also KZ_433
+    KR: KR       # Korea
+    LV: EU_868   # Latvia; also EU_433
+    LT: EU_868   # Lithuania; also EU_433
+    LU: EU_868   # Luxembourg; also EU_433
+    MY: MY_919   # Malaysia; also MY_433
+    MT: EU_868   # Malta; also EU_433
+    ME: EU_868   # Montenegro; also EU_433
+    NL: EU_868   # Netherlands; also EU_433
+    NZ: NZ_865   # New Zealand; also ANZ
+    MK: EU_868   # North Macedonia; also EU_433
+    "NO": EU_868 # Norway (quoted: YAML 1.1 reads a bare NO as false); also EU_433
+    NP: NP_865   # Nepal
+    PL: EU_868   # Poland; also EU_433
+    PT: EU_868   # Portugal; also EU_433
+    PH: PH_915   # Philippines; also PH_868
+    RO: EU_868   # Romania; also EU_433
+    RU: RU       # Russia
+    RS: EU_868   # Serbia; also EU_433
+    SG: SG_923   # Singapore
+    SK: EU_868   # Slovakia; also EU_433
+    SI: EU_868   # Slovenia; also EU_433
+    ZA: EU_868   # South Africa; also EU_433
+    ES: EU_868   # Spain; also EU_433
+    SE: EU_868   # Sweden; also EU_433
+    CH: EU_868   # Switzerland; also EU_433
+    TW: TW       # Taiwan
+    TH: TH       # Thailand
+    TR: EU_868   # Türkiye; also EU_433
+    UA: EU_868   # Ukraine; also UA_433
+    GB: EU_868   # United Kingdom; also EU_433
+    US: US       # United States of America
+    VA: EU_868   # Vatican City; also EU_433
 
 lorawan:
   regions:
