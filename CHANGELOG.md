@@ -47,6 +47,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 **Field data and accuracy**
 
+- Field-report validator: reject a `date` in the future (#174, @lumen482).
 - Offline property tests (`tests/test_properties.py`) covering link reciprocity/symmetry and antenna-height monotonicity, plus regression pins against the `docs/accuracy.md` results table (`tests/test_accuracy.py`).
 - Field reports: one JSON file per observed link in `data/field-reports/`, a schema, `scripts/validate_reports.py`
   (run in CI), a field report issue form and a guide in `docs/field-reports.md` (#39).

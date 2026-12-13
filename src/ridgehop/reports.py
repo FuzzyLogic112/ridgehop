@@ -1,6 +1,7 @@
 """Field reports: load and check the JSON files in data/field-reports (format in docs/field-reports.md)."""
 
 import json
+from datetime import date
 from pathlib import Path
 
 import jsonschema
@@ -47,6 +48,8 @@ def check(rep: dict, name: str, v: jsonschema.Draft202012Validator) -> list[str]
         radio.resolve(rep["radio"]["preset"])
     except ValueError as e:
         errs.append(f"{name}: radio.preset: {e}")
+    if "date" in rep and rep["date"] > date.today().isoformat():
+        errs.append(f"{name}: date {rep['date']} is in the future")
     return errs
 
 

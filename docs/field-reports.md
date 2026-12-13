@@ -35,8 +35,9 @@ and a maintainer turns it into a file.
 | `date`, `campaign`, `estimated`, `notes` | no | See below. |
 
 The validator also checks that `a` and `b` differ, that `packets_received ≤ packets_sent`, that `worked` agrees with
-`packets_received`, that a failed link has no RSSI or SNR, that the preset exists, and that the same link is not
-reported twice (same endpoints, date and preset, with A→B and B→A counted as the same link).
+`packets_received`, that a failed link has no RSSI or SNR, that the preset exists, that the date is not in the future,
+and that the same link is not reported twice (same endpoints, date and preset, with A→B and B→A counted as the same
+link).
 
 ## Rules
 
