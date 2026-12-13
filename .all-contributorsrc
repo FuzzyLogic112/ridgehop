@@ -147,6 +147,15 @@
         "research",
         "doc"
       ]
+    },
+    {
+      "login": "aetsr",
+      "name": "aetsr",
+      "avatar_url": "https://github.com/aetsr.png",
+      "profile": "https://github.com/aetsr",
+      "contributions": [
+        "translation"
+      ]
     }
   ]
 }

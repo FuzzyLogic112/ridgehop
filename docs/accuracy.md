@@ -1,5 +1,7 @@
 # Accuracy against documented Meshtastic links
 
+>[Español](accuracy.es.md)
+
 ridgehop implements the Longley-Rice / ITM model on its own (itmlogic, run with SPLAT!'s conventions) and is checked
 against the engine of the [Meshtastic Site Planner](https://site.meshtastic.org)
 (SPLAT!'s `point_to_point_ITM`). This page checks two things on real, publicly documented links:
