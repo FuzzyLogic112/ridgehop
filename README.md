@@ -156,6 +156,7 @@ self-contained interactive HTML map under `~/.cache/ridgehop/maps/` and return `
 - `lorawan/US915/DR0`–`DR4` (uplink; DR5/DR6 are LR-FHSS, DR8–DR13 are downlink-only).
 - `lorawan/KR920/DR0`–`DR5` (South Korea, 14 dBm EIRP).
 - `lorawan/IN865/DR0`–`DR5` (DR7 is FSK).
+- `lorawan/AS923_1/DR0`–`DR5` … `lorawan/AS923_4/DR0`–`DR5` (`AS923_N` is RP002 AS923 group N; default channels 923.2/923.4, 921.4/921.6, 916.6/916.8 and 917.3/917.5 MHz; 16 dBm max EIRP).
 - `meshcore/firmware_default`.
 
 Every value cites its source in [`src/ridgehop/presets.yaml`](src/ridgehop/presets.yaml). Sensitivity uses Semtech's
