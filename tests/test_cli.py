@@ -67,6 +67,13 @@ def test_bad_arguments_exit_3(monkeypatch):
     assert e.value.code == cli.EXIT_ERROR
 
 
+def test_presets_region_typo_suggests(capsys):
+    code, _, err = run(capsys, "presets", "--region", "anx")
+    assert code == cli.EXIT_ERROR and "Did you mean: ANZ?" in err
+    code, _, err = run(capsys, "presets", "--region", "ATLANTIS")
+    assert code == cli.EXIT_ERROR and "no presets for region 'ATLANTIS'" in err and "Did you mean" not in err
+
+
 def test_presets_region(capsys):
     code, out, _ = run(capsys, "presets", "--region", "anz")
     names = out.split()

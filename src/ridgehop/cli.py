@@ -4,6 +4,7 @@ Exit codes follow the verdict so scripts and CI can use them: 0 reachable, 1 mar
 """
 
 import argparse
+import difflib
 import json
 import logging
 import os
@@ -307,9 +308,14 @@ def cmd_evaluate(args) -> int:
 def cmd_presets(args) -> int:
     names = radio.preset_names()
     if args.region:
+        regions = sorted({n.split("/")[1] for n in names})
         names = [n for n in names if n.split("/")[1].upper() == args.region.upper()]
         if not names:
-            raise ValueError(f"no presets for region '{args.region}'")
+            msg = f"no presets for region '{args.region}'"
+            matches = difflib.get_close_matches(args.region.upper(), [r.upper() for r in regions], n=3)
+            if matches:
+                msg += f". Did you mean: {', '.join(matches)}?"
+            raise ValueError(msg)
     if not args.details:
         _emit(args, {"presets": names}, "\n".join(names))
         return 0
