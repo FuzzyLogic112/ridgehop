@@ -185,6 +185,16 @@
         "translation",
         "data"
       ]
+    },
+    {
+      "login": "aarithooda",
+      "name": "aarithooda",
+      "avatar_url": "https://github.com/aarithooda.png",
+      "profile": "https://github.com/aarithooda",
+      "contributions": [
+        "code",
+        "test"
+      ]
     }
   ]
 }
