@@ -76,6 +76,30 @@ def test_lorawan_and_meshcore():
     assert (mc["spreading_factor"], mc["bandwidth_khz"], mc["tx_power_dbm"]) == (10, 250, 20)
 
 
+@pytest.mark.parametrize("country,region", [("CL", "ANZ"), ("BR", "BR_902"), ("DE", "EU_868"), ("AR", "ANZ")])
+def test_meshtastic_country_alias(country, region):
+    # Meshtastic's region-by-country table ([MT-DOCS-COUNTRY] in presets.yaml): an ISO 3166-1 alpha-2 code works in
+    # place of the region, and the result names the real region.
+    r = radio.resolve(f"meshtastic/{country}/LONG_FAST")
+    real = radio.resolve(f"meshtastic/{region}/LONG_FAST")
+    assert r == real
+    assert r["preset"] == f"meshtastic/{region}/LONG_FAST"
+    assert radio.resolve(f"meshtastic/{country.lower()}/long_fast")["preset"] == f"meshtastic/{region}/LONG_FAST"
+    with pytest.raises(ValueError, match="unknown preset"):
+        radio.resolve(f"meshtastic/{country}/NOT_A_MODEM")
+
+
+def test_meshtastic_country_aliases_point_at_regions():
+    d = radio.data()["meshtastic"]
+    aliases = d["country_aliases"]
+    assert all(len(code) == 2 and code.isupper() for code in aliases)
+    assert set(aliases.values()) <= set(d["regions"])
+    # A country code that is also a region name (US, JP, TW...) means that same region, so no alias hides a region.
+    assert all(region == code for code, region in aliases.items() if code in d["regions"])
+    # Aliases are not preset names of their own.
+    assert not any(n.split("/")[1] in set(aliases) - set(d["regions"]) for n in radio.preset_names())
+
+
 @pytest.mark.parametrize("bad", ["meshtastic/XX/LONG_FAST", "meshtastic/US/VERY_LONG_SLOW", "foo", "lorawan/AU915"])
 def test_unknown_preset(bad):
     with pytest.raises(ValueError, match="unknown preset"):
