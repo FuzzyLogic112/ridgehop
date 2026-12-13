@@ -93,6 +93,13 @@ def link_check(
         bool, Field(description="Experimental: apply ESA WorldCover 10 m terminal clutter loss (off by default)")
     ] = False,
     html: Annotated[bool, Field(description="Write a self-contained interactive HTML map and return html_path")] = True,
+    svg: Annotated[
+        bool,
+        Field(
+            description="Also write an SVG terrain profile chart (terrain with Earth bulge, line of sight, 60 % of "
+            "the first Fresnel zone, main obstruction) and return svg_path"
+        ),
+    ] = False,
 ) -> dict[str, Any]:
     """Will a LoRa radio at A reach B? ITM path loss over real terrain, received power, margin over sensitivity,
     first Fresnel zone clearance, obstructions and a verdict: reachable (margin >= 10 dB), marginal (0-10 dB)
@@ -112,6 +119,7 @@ def link_check(
         height_a_m=height_a_m,
         height_b_m=height_b_m,
         clutter=clutter,
+        svg=svg,
     )
     if html:
         key = json.dumps(
