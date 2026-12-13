@@ -65,6 +65,10 @@ async def main(spec: str) -> int:
         assert c["stats"]["reachable"]["area_km2"] > 0 and Path(c["png"]["path"]).exists(), c
         assert Path(c["html_path"]).exists(), c
         print(f"coverage: {c['summary']}")
+        bands = {"point": SAN_CRISTOBAL, "radius_km": 3, "preset": ANZ, "bands_db": [20, 10, 0, -10], "html": False}
+        cb = await call(session, "coverage", bands)
+        assert list(cb["stats"]) == ["ge_20_db", "10_to_20_db", "0_to_10_db", "-10_to_0_db"], cb
+        print(f"coverage (bands_db): {cb['summary']}")
 
         nodes = [{"name": "San Cristobal", **SAN_CRISTOBAL, "height_m": 10}, {"name": "Manquehue", **MANQUEHUE}]
         m = await call(session, "mesh_check", {"nodes": nodes, "preset": ANZ})
