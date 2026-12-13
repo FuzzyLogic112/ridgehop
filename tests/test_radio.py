@@ -82,6 +82,26 @@ def test_unknown_preset(bad):
         radio.resolve(bad)
 
 
+@pytest.mark.parametrize("sf", [5, 13])
+def test_sensitivity_rejects_unsupported_spreading_factor(sf):
+    with pytest.raises(ValueError, match="unsupported spreading factor"):
+        radio.sensitivity_dbm(sf, 125)
+
+
+@pytest.mark.parametrize("freq", [10, 30000])
+def test_frequency_outside_itm_range_is_rejected(freq):
+    with pytest.raises(ValueError, match="between 20 and 20000"):
+        radio.resolve(freq_mhz=freq)
+
+
+@pytest.mark.parametrize("freq", [20, 20000])
+def test_frequency_range_is_inclusive(freq):
+    # The edges are accepted; with the default US preset they only add the region band warning.
+    r = radio.resolve(freq_mhz=freq)
+    assert r["frequency_mhz"] == freq
+    assert r["warnings"] == [f"freq_mhz {freq} is outside the region band [902.0, 928.0] MHz"]
+
+
 def test_unknown_preset_suggests_close_names():
     with pytest.raises(ValueError, match=r"Did you mean: meshtastic/EU_868/LONG_FAST"):
         radio.resolve("meshtastic/EU868/LONG_FAST")
