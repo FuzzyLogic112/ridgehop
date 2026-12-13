@@ -1,5 +1,6 @@
 import json
 import shutil
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -38,6 +39,7 @@ def _broken(tmp_path, change) -> list[str]:
         (lambda r: r["observed"].update(worked=False, snr_db=-5), "cannot have RSSI or SNR"),
         (lambda r: r["radio"].update(preset="nope/XX/FAST"), "radio.preset"),
         (lambda r: r.update(date="2023-13-01"), "date"),
+        (lambda r: r.update(date="2999-01-01"), "in the future"),
         (lambda r: r.update(comment="copied text"), "Additional properties"),
         (lambda r: r["source"].pop("url"), "'url' is a required property"),
     ],
@@ -66,6 +68,15 @@ def test_invalid_json(tmp_path, text):
     shutil.copy(DATA / reports.SCHEMA, tmp_path)
     (tmp_path / f"{EXAMPLE}.json").write_text(text)
     assert "invalid JSON" in reports.load(tmp_path)[1][0]
+
+
+def test_today_date_is_accepted(tmp_path):
+    shutil.copy(DATA / reports.SCHEMA, tmp_path)
+    rep = json.loads((DATA / f"{EXAMPLE}.json").read_text())
+    rep["date"] = date.today().isoformat()
+    (tmp_path / f"{EXAMPLE}.json").write_text(json.dumps(rep))
+    ok, errs = reports.load(tmp_path)
+    assert errs == [] and len(ok) == 1
 
 
 def test_own_measurement_needs_no_url_and_no_schema_copy(tmp_path):
