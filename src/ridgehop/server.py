@@ -246,10 +246,19 @@ def coverage(
     ] = False,
     kml: Annotated[bool, Field(description="Also write a KML file (Google Earth) and return kml_path")] = False,
     html: Annotated[bool, Field(description="Write a self-contained interactive HTML map and return html_path")] = True,
+    bands_db: Annotated[
+        list[float] | None,
+        Field(
+            description="Custom margin bands: up to 8 thresholds in dB, highest first, each between -200 and 200 "
+            "with at most one decimal place. [20, 10, 0, -10] gives "
+            "bands >= 20, 10-20, 0-10 and -10-0 dB, named ge_20_db, 10_to_20_db, 0_to_10_db and -10_to_0_db. "
+            "Default: reachable (>= 10 dB) and marginal (0-10 dB)"
+        ),
+    ] = None,
 ) -> dict[str, Any]:
     """Area a node at `point` covers: radial ITM sweep over real terrain. Returns area stats per margin band
-    (reachable >= 10 dB, marginal 0-10 dB), farthest reachable distance, a GeoJSON file with one MultiPolygon per
-    band and an optional PNG overlay."""
+    (reachable >= 10 dB, marginal 0-10 dB, or the custom `bands_db`), farthest reachable distance, a GeoJSON file
+    with one MultiPolygon per band and an optional PNG overlay with a legend."""
     res = _tool_errors(
         cov.coverage,
         (point.lat, point.lon),
@@ -261,6 +270,7 @@ def coverage(
         png=png,
         include_geojson=include_geojson,
         kml=kml,
+        bands_db=bands_db,
     )
     if html:
         key = json.dumps(
@@ -271,6 +281,8 @@ def coverage(
                 "height_m": height_m,
                 "rx_height_m": rx_height_m,
                 "radials": radials,
+                # Only custom bands change the key, so the default map keeps its path.
+                **({"bands_db": bands_db} if bands_db is not None else {}),
             },
             sort_keys=True,
         )

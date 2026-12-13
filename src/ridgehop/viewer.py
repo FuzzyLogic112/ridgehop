@@ -203,19 +203,22 @@ def render_coverage(point, result: dict, geojson: dict | None = None, *, tiles: 
     """Build an interactive HTML map for a coverage result."""
     fc = geojson or result.get("geojson") or json.loads(Path(result["geojson_path"]).read_text(encoding="utf-8"))
     st, h = result["stats"], result["assumptions"]["heights_m"]
-    v = (
-        "reachable"
-        if st["reachable"]["area_km2"] > 0
-        else ("marginal" if st["marginal"]["area_km2"] > 0 else "unreachable")
-    )
+    # Default bands are "reachable" and "marginal"; custom ones (bands_db) have other names, best margin first.
+    covered = [lo for b, (lo, _) in result["assumptions"]["bands_db"].items() if st[b]["area_km2"] > 0]
+    v = link.verdict(max(covered)) if covered else "unreachable"
     rows = {
         "Coords": _coord(point),
         "Antenna": f"{h['site']:g} m (RX {h['receiver']:g} m)",
-        "Reachable": f"{st['reachable']['area_km2']:.1f} km² (max {st['reachable']['max_distance_km']:.1f} km)",
-        "Marginal": f"{st['marginal']['area_km2']:.1f} km² (max {st['marginal']['max_distance_km']:.1f} km)",
+        **{
+            {"reachable": "Reachable", "marginal": "Marginal"}.get(b, b): (
+                f"{s['area_km2']:.1f} km² (max {s['max_distance_km']:.1f} km)"
+            )
+            for b, s in st.items()
+        },
     }
     markers = [_mk(point, "TX", "endpoint", "Transmitter site", rows)]
-    title = f"ridgehop coverage · {st['reachable']['area_km2']:.1f} km² reachable"
+    top = next(iter(st))
+    title = f"ridgehop coverage · {st[top]['area_km2']:.1f} km² {top}"
     return _build(
         "coverage",
         title,

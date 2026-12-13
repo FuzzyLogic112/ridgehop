@@ -68,3 +68,20 @@ def test_mcp_tools_return_html_path(monkeypatch, tmp_path):
     for out in (r, s, c, m):
         p = Path(out["html_path"])
         assert p.exists() and "ridgehop-data" in p.read_text(encoding="utf-8")
+
+
+def test_coverage_tool_bands_db(monkeypatch, tmp_path):
+    monkeypatch.setenv("RIDGEHOP_CACHE", str(tmp_path))
+    monkeypatch.setattr(terrain, "elevation", lambda lats, lons: np.full(np.shape(np.atleast_1d(lats)), 500.0))
+    a = server.Point(lat=-33.40, lon=-70.60)
+    c = server.coverage(a, radius_km=20.0, radials=16, bands_db=[20, 10, 0, -10], png=True, kml=True)
+    assert list(c["stats"]) == ["ge_20_db", "10_to_20_db", "0_to_10_db", "-10_to_0_db"]
+    assert Path(c["html_path"]).exists() and Path(c["png"]["path"]).exists()
+    assert '"color":"#1a9850"' in Path(c["html_path"]).read_text(encoding="utf-8")
+    assert Path(c["kml_path"]).read_text().count("<PolyStyle>") >= 4
+    default = server.coverage(a, radius_km=20.0, radials=16)
+    assert list(default["stats"]) == ["reachable", "marginal"] and default["html_path"] != c["html_path"]
+    with pytest.raises(ToolError, match="strictly decreasing"):
+        server.coverage(a, radius_km=20.0, radials=16, bands_db=[0, 10])
+    schema = next(t for t in asyncio.run(server.mcp.list_tools()) if t.name == "coverage").input_schema
+    assert "bands_db" in schema["properties"] and "bands_db" not in schema.get("required", [])

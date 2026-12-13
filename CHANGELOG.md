@@ -36,6 +36,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 - `link_check(..., svg=True)` writes an SVG terrain profile chart (terrain with Earth bulge, line of sight, 60 % of the first Fresnel zone, main obstruction, axes in km and m) next to the coverage outputs and returns `svg_path`; standard library only (#63, @ktwu1997).
 - `ridgehop check --kml FILE`: the A→B link styled by verdict, plus a point on the path at the main obstruction (distance from A, metres above the line) (#81, @ktwu1997).
+- Custom coverage margin bands via `coverage(..., bands_db=[20, 10, 0, -10])`, and a legend in the coverage PNG; the default bands stay reachable (≥10 dB) and marginal (0–10 dB) (#44, @ktwu1997).
 - Aligned MCP registry metadata across `server.json` (PyPI `uvx`, `RIDGEHOP_CACHE`, `RIDGEHOP_OFFLINE`),
   `smithery.yaml`, and `glama.json`, plus directory and awesome-MCP entries in `docs/registries.md`.
 - Stable top-level Python library API (`import ridgehop`: `check_link`, `suggest_repeater`, `coverage_map`, `check_mesh`),

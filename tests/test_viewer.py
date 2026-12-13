@@ -69,6 +69,16 @@ def test_render_coverage(flat_terrain, tmp_path, monkeypatch):
     assert data["markers"][0]["label"] == "TX"
 
 
+def test_render_coverage_custom_bands(flat_terrain, tmp_path, monkeypatch):
+    monkeypatch.setenv("RIDGEHOP_CACHE", str(tmp_path))
+    pt = (-33.40, -70.60)
+    res = coverage.coverage(pt, 20.0, ANZ, radials=16, bands_db=[20, 10, 0, -10])
+    data = extract_payload(viewer.render_coverage(pt, res))
+    assert [f["properties"]["band"] for f in data["coverage"]["features"]] == list(res["stats"])
+    assert data["verdict"] == "reachable" and data["title"].endswith("km² ge_20_db")
+    assert "-10_to_0_db" in data["markers"][0]["popup"]
+
+
 def test_render_html_escapes_script_tag():
     doc = viewer.render_html(
         {"title": "x", "summary": "</script><b>x</b>", "verdict": "reachable", "tiles": {}, "attribution": {}}
