@@ -1,6 +1,6 @@
 # Precisión frente a enlaces Meshtastic documentados
 
-> Traducción de [accuracy.md](accuracy.md). Si hay alguna diferencia, manda la versión en inglés.
+> Traducción de [accuracy.md](accuracy.md). Si hay alguna diferencia, manda la versión en inglés. | [Português](accuracy.pt-BR.md)
 
 ridgehop implementa el modelo Longley-Rice / ITM por su cuenta (itmlogic, ejecutado con las
 convenciones de SPLAT!) y se comprueba frente al motor del
