@@ -5,13 +5,16 @@ import logging
 import math
 import os
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.request
+import weakref
 from pathlib import Path
 
 import numpy as np
 import rasterio
+from rasterio.windows import Window
 
 log = logging.getLogger(__name__)
 
@@ -163,6 +166,8 @@ def clear_cache(*, older_than_days: float | None = None) -> dict:
     cdir = cache_dir()
     cutoff = None if older_than_days is None else time.time() - older_than_days * 86400.0
     removed, freed_bytes, remaining = 0, 0, 0
+    # Release cached readers before unlinking their files on Windows.
+    _load.cache_clear()
     for p in sorted(list(cdir.glob(f"{_TILE_GLOB}.tif")) + list(cdir.glob(f"{_TILE_GLOB}.missing"))):
         st = p.stat()
         if cutoff is not None and st.st_mtime >= cutoff:
@@ -173,17 +178,35 @@ def clear_cache(*, older_than_days: float | None = None) -> dict:
         p.unlink()
         if p.suffix == ".tif":
             removed += 1
-    _load.cache_clear()
     return {"cache_dir": str(cdir), "removed": removed, "freed_bytes": freed_bytes, "remaining": remaining}
 
 
-@functools.lru_cache(maxsize=8)  # ponytail: ~52 MB per tile in RAM; switch to windowed reads if many tiles get loaded
-def _load(name: str):
+class _Tile:
+    """Keep the reader warm for overlapping profiles and let GDAL cache raster blocks."""
+
+    def __init__(self, path: Path):
+        self.ds = rasterio.open(path)
+        weakref.finalize(self, self.ds.close)
+        self.transform = self.ds.transform
+        self.width = self.ds.width
+        self.height = self.ds.height
+        self.lock = threading.Lock()
+
+    def sample(self, rows, cols):
+        """Gather pixels using tile coordinates, reading only their bounding window."""
+        r0, r1 = int(np.min(rows)), int(np.max(rows)) + 1
+        c0, c1 = int(np.min(cols)), int(np.max(cols)) + 1
+        window = Window.from_slices((r0, r1), (c0, c1))
+        # A dataset handle cannot service concurrent reads.
+        with self.lock:
+            data = self.ds.read(1, window=window)
+        return data[rows - r0, cols - c0].astype(np.float64, copy=False)
+
+
+@functools.lru_cache(maxsize=8)
+def _load(name: str) -> _Tile | None:
     path = _fetch(name)
-    if path is None:
-        return None
-    with rasterio.open(path) as ds:
-        return ds.read(1).astype(np.float64), ds.transform
+    return None if path is None else _Tile(path)
 
 
 def _pixel_axis(coords, origin, step, size):
@@ -193,23 +216,21 @@ def _pixel_axis(coords, origin, step, size):
     return first, pixel - first
 
 
-def _interpolate_rows(tile, rows, lons, tile_lat, tile_lon):
-    data, transform = tile
-    width = data.shape[1]
-    x0, fx = _pixel_axis(lons, transform.c, transform.a, width)
-    rows = np.broadcast_to(rows, x0.shape)
-    left = data[rows, np.clip(x0, 0, width - 1)]
-    right = data[rows, np.clip(x0 + 1, 0, width - 1)]
+def _interpolate_rows(tile: _Tile, rows, lons, tile_lat, tile_lon):
+    x0, fx = _pixel_axis(lons, tile.transform.c, tile.transform.a, tile.width)
+    # Sample left and right columns for both rows in a single read.
+    rows, cols = np.broadcast_arrays(rows, x0)
+    left, right = tile.sample(rows, np.clip(np.stack((cols, cols + 1)), 0, tile.width - 1))
     # East and west neighbors share the row grid. Use their facing columns.
     for offset, edge, col, values in (
         (-1, (x0 < 0) & (fx < 1), -1, left),
-        (1, (x0 + 1 == width) & (fx > 0), 0, right),
+        (1, (x0 + 1 == tile.width) & (fx > 0), 0, right),
     ):
         if np.any(edge):
             neighbor_lon = (tile_lon + offset + 180) % 360 - 180
             neighbor = _load(tile_name(tile_lat, neighbor_lon))
             if neighbor is not None:
-                values[edge] = neighbor[0][rows[edge], col]
+                values[..., edge] = neighbor.sample(rows[..., edge], col % neighbor.width)
     return left * (1 - fx) + right * fx
 
 
@@ -239,22 +260,22 @@ def elevation(lats, lons) -> np.ndarray:
         tile = _load(_tile_name_int(tile_lat, tile_lon))
         if tile is None:
             continue
-        data, transform = tile
         tile_lats, tile_lons = lats[sel], lons[sel]
-        height = data.shape[0]
-        y0, fy = _pixel_axis(tile_lats, transform.f, transform.e, height)
-        top = _interpolate_rows(tile, np.clip(y0, 0, height - 1), tile_lons, tile_lat, tile_lon)
-        bottom = _interpolate_rows(tile, np.clip(y0 + 1, 0, height - 1), tile_lons, tile_lat, tile_lon)
+        y0, fy = _pixel_axis(tile_lats, tile.transform.f, tile.transform.e, tile.height)
+        rows = np.clip(np.stack((y0, y0 + 1)), 0, tile.height - 1)
+        top, bottom = _interpolate_rows(tile, rows, tile_lons, tile_lat, tile_lon)
         # Longitude spacing can change at latitude seams. Interpolate each row on its own grid.
         for offset, edge, row, values in (
             (1, (y0 < 0) & (fy < 1), -1, top),
-            (-1, (y0 + 1 == height) & (fy > 0), 0, bottom),
+            (-1, (y0 + 1 == tile.height) & (fy > 0), 0, bottom),
         ):
             neighbor_lat = tile_lat + offset
             if -90 <= neighbor_lat < 90 and np.any(edge):
                 neighbor = _load(_tile_name_int(neighbor_lat, tile_lon))
                 if neighbor is not None:
-                    values[edge] = _interpolate_rows(neighbor, row, tile_lons[edge], neighbor_lat, tile_lon)
+                    values[edge] = _interpolate_rows(
+                        neighbor, row % neighbor.height, tile_lons[edge], neighbor_lat, tile_lon
+                    )
         out[sel] = top * (1 - fy) + bottom * fy
     return out
 
