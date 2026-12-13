@@ -2,6 +2,7 @@
 
 import csv
 import json
+import re
 import sys
 import types
 
@@ -57,6 +58,34 @@ def test_missing_coordinate_reports_one_based_node_index(tmp_path, kind):
     path = _write_nodes(tmp_path, rows, kind)
     with pytest.raises(ValueError, match=r"node 2: needs numeric lat and lon"):
         mesh.load(path)
+
+
+@pytest.mark.parametrize("kind", ["csv", "json"])
+@pytest.mark.parametrize("bad", ["abc", "@#$%", "5m"])
+def test_non_numeric_height_reports_one_based_node_index(tmp_path, kind, bad):
+    rows = [
+        {"name": "a", "lat": 0.0, "lon": 0.0, "height_m": 2},
+        {"name": "b", "lat": 0.0, "lon": 0.1, "height_m": bad},
+    ]
+    path = _write_nodes(tmp_path, rows, kind)
+    with pytest.raises(ValueError, match=rf"node 2: height_m must be a number, got {re.escape(repr(bad))}"):
+        mesh.load(path)
+
+
+def test_missing_or_empty_height_defaults_to_2m():
+    nodes = mesh.normalize([{"lat": 0, "lon": 0, "height_m": ""}, {"lat": 0, "lon": 1}])
+    assert [n["height_m"] for n in nodes] == [2.0, 2.0]
+
+
+def test_numeric_heights_are_accepted():
+    nodes = mesh.normalize([{"lat": 0, "lon": i, "height_m": h} for i, h in enumerate(["5", " 7.5 ", 12.5, 0, 3000])])
+    assert [n["height_m"] for n in nodes] == [5.0, 7.5, 12.5, 0.0, 3000.0]
+
+
+@pytest.mark.parametrize("height", [-1, "-5", 3001])
+def test_height_range_check_is_kept(height):
+    with pytest.raises(ValueError, match=r"node 1 height_m must be between 0 and 3000"):
+        mesh.normalize([{"lat": 0, "lon": 0, "height_m": height}])
 
 
 def test_profile_cache_is_symmetric_and_batched(monkeypatch):
