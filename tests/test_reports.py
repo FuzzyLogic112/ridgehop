@@ -46,6 +46,21 @@ def test_rejects(tmp_path, change, msg):
     assert any(msg in e for e in _broken(tmp_path, change))
 
 
+@pytest.mark.parametrize("swap", [False, True])
+def test_rejects_duplicate_link(tmp_path, swap):
+    shutil.copy(DATA / reports.SCHEMA, tmp_path)
+    rep = json.loads((DATA / f"{EXAMPLE}.json").read_text())
+    (tmp_path / f"{EXAMPLE}.json").write_text(json.dumps(rep))
+    dup = json.loads((DATA / f"{EXAMPLE}.json").read_text())
+    if swap:
+        dup["a"], dup["b"] = dup["b"], dup["a"]
+    dup["id"] = f"{EXAMPLE}-copy"
+    (tmp_path / f"{EXAMPLE}-copy.json").write_text(json.dumps(dup))
+    ok, errs = reports.load(tmp_path)
+    assert not ok
+    assert any("duplicate link:" in e and EXAMPLE in e and f"{EXAMPLE}-copy" in e for e in errs)
+
+
 @pytest.mark.parametrize("text", ["{", (DATA / f"{EXAMPLE}.json").read_text().replace("50.21014", "NaN")])
 def test_invalid_json(tmp_path, text):
     shutil.copy(DATA / reports.SCHEMA, tmp_path)

@@ -57,7 +57,7 @@ def _reject(name: str):
 def load(path: str | Path) -> tuple[list[dict], list[str]]:
     """Valid reports and the error messages for the invalid ones, from a directory or a single file."""
     v = validator(path)
-    reps, errs = [], []
+    reps, names, errs = [], [], []
     for f in files(path):
         try:
             rep = json.loads(f.read_text(encoding="utf-8"), parse_constant=_reject)
@@ -68,4 +68,18 @@ def load(path: str | Path) -> tuple[list[dict], list[str]]:
         errs += found
         if not found:
             reps.append(rep)
+            names.append(f.stem)
+    seen: dict[tuple, list[str]] = {}
+    for name, rep in zip(names, reps, strict=True):
+        a, b = rep["a"], rep["b"]
+        points = tuple(sorted(((round(a["lat"], 5), round(a["lon"], 5)), (round(b["lat"], 5), round(b["lon"], 5)))))
+        key = (points, rep.get("date"), rep["radio"]["preset"])
+        seen.setdefault(key, []).append(name)
+    dupes = set()
+    for dup in seen.values():
+        if len(dup) > 1:
+            errs.append(f"duplicate link: {', '.join(dup)}")
+            dupes.update(dup)
+    if dupes:
+        reps = [rep for name, rep in zip(names, reps, strict=True) if name not in dupes]
     return reps, errs

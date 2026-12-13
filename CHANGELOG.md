@@ -58,6 +58,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - Accuracy report in `docs/accuracy-report.md` (preliminary, 16 reports from 2 independent sites), regenerated on real
   terrain by a nightly and manual workflow; the README links it (#25).
 - GLO-30 vs SRTM terrain-source comparison in `docs/accuracy.md`, with a reproducible script (#144, @flaviomartil).
+- Field-report validator rejects the same link reported twice, including swapped endpoints (#175, @flaviomartil).
 
 **Site and docs**
 
