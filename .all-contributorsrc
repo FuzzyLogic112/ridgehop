@@ -204,6 +204,16 @@
       "contributions": [
         "test"
       ]
+    },
+    {
+      "login": "YJuDeAd",
+      "name": "YJuDeAd",
+      "avatar_url": "https://github.com/YJuDeAd.png",
+      "profile": "https://github.com/YJuDeAd",
+      "contributions": [
+        "code",
+        "test"
+      ]
     }
   ]
 }

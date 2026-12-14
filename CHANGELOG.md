@@ -63,6 +63,8 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
   3 failed, picked by distance percentile with `scripts/import_funchal.py` (#39).
 - Accuracy report in `docs/accuracy-report.md` (preliminary, 16 reports from 2 independent sites), regenerated on real
   terrain by a nightly and manual workflow; the README links it (#25).
+- The accuracy report compares predicted and measured SNR: rows carry `predicted_snr_db`, the summary has
+  `snr_residual_db` and the Markdown report an SNR section; the noise floor moved to `radio.noise_floor_dbm()` (#251, @YJuDeAd).
 - GLO-30 vs SRTM terrain-source comparison in `docs/accuracy.md`, with a reproducible script (#144, @flaviomartil).
 - Field-report validator rejects the same link reported twice, including swapped endpoints (#175, @flaviomartil).
 
@@ -124,7 +126,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
   suggested next nodes.
 
 ### Contributors
-@ktwu1997, @TheNinoDev, @mir-ashiq, @maoji-y, @flaviomartil, @sharvilshimpi27-gif, @suirindo, @upasanaraut07, @pkray2012, @priyanshiranawat15, @aarithooda, @amirplop
+@ktwu1997, @TheNinoDev, @mir-ashiq, @maoji-y, @flaviomartil, @sharvilshimpi27-gif, @suirindo, @upasanaraut07, @pkray2012, @priyanshiranawat15, @aarithooda, @amirplop, @YJuDeAd
 
 ## [0.2.0] - 2026-12-07
 
