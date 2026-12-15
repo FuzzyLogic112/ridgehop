@@ -115,6 +115,8 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - The library API is `check_link`, `suggest_repeater`, `coverage_map` and `check_mesh`, so `ridgehop.coverage` and
   `ridgehop.mesh` stay the modules of the same name.
 - `terrain.py` docstrings, comments and its tile download log message (`downloading %s`) are in English (#54, @ktwu1997).
+- `terrain` and `clutter` import rasterio only when they open or read a tile, so `ridgehop.link` imports without it
+  (needed for the browser map) (#227, @qiaobochi040726-source).
 
 ### Fixed
 - `ridgehop mesh` and `mesh_check` report the node number and the bad value when a node's `height_m` is not a
@@ -130,7 +132,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
   suggested next nodes.
 
 ### Contributors
-@ktwu1997, @TheNinoDev, @mir-ashiq, @maoji-y, @flaviomartil, @sharvilshimpi27-gif, @suirindo, @upasanaraut07, @pkray2012, @priyanshiranawat15, @aarithooda, @amirplop, @YJuDeAd, @aetsr
+@ktwu1997, @TheNinoDev, @mir-ashiq, @maoji-y, @flaviomartil, @sharvilshimpi27-gif, @suirindo, @upasanaraut07, @pkray2012, @priyanshiranawat15, @aarithooda, @amirplop, @YJuDeAd, @aetsr, @qiaobochi040726-source
 
 ## [0.2.0] - 2026-12-07
 
