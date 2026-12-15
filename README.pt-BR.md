@@ -24,9 +24,9 @@ O ridgehop é um servidor [MCP](https://modelcontextprotocol.io). Ele dá ao Cla
 do Copernicus GLO-30 (30 m) e o modelo de propagação Longley-Rice / ITM, com presets para todas as regiões e todos os
 modem presets do Meshtastic. Roda no seu computador: sem backend e sem API keys.
 
-![ridgehop verificando um enlace bloqueado e encontrando um repetidor](docs/demo/promo.gif)
+[![ridgehop verificando um enlace bloqueado e encontrando um repetidor](docs/demo/promo.gif)](https://github.com/user-attachments/assets/72085a45-4247-4025-b148-a9a904d53c78)
 
-https://github.com/user-attachments/assets/72085a45-4247-4025-b148-a9a904d53c78
+▶ [Assista à demo completa de 47 s](https://github.com/user-attachments/assets/72085a45-4247-4025-b148-a9a904d53c78)
 
 <sub>Execuções reais do ridgehop com os dados de exemplo do repositório. Uma sessão do Claude Code usando o ridgehop, reproduzida a partir do log, está em [`docs/demo/`](docs/demo/).</sub>
 

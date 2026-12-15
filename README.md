@@ -26,9 +26,9 @@ ridgehop is an [MCP](https://modelcontextprotocol.io) server. It gives Claude (o
 terrain (30 m) and the Longley-Rice / ITM propagation model, with presets for every Meshtastic region and modem preset.
 It runs locally: no backend, no API keys.
 
-![ridgehop checking a blocked link and finding a repeater](docs/demo/promo.gif)
+[![ridgehop checking a blocked link and finding a repeater](docs/demo/promo.gif)](https://github.com/user-attachments/assets/72085a45-4247-4025-b148-a9a904d53c78)
 
-https://github.com/user-attachments/assets/72085a45-4247-4025-b148-a9a904d53c78
+▶ [Watch the full 47 s demo](https://github.com/user-attachments/assets/72085a45-4247-4025-b148-a9a904d53c78)
 
 <sub>Real ridgehop runs on the repo's example data. A replayed Claude Code session using ridgehop is in [`docs/demo/`](docs/demo/).</sub>
 
