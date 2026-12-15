@@ -26,9 +26,11 @@ ridgehop is an [MCP](https://modelcontextprotocol.io) server. It gives Claude (o
 terrain (30 m) and the Longley-Rice / ITM propagation model, with presets for every Meshtastic region and modem preset.
 It runs locally: no backend, no API keys.
 
-![ridgehop answering a link question in Claude Code](docs/demo/demo.gif)
+![ridgehop checking a blocked link and finding a repeater](docs/demo/promo.gif)
 
-<sub>A real Claude Code session using ridgehop, replayed from its log ([`docs/demo/`](docs/demo/)).</sub>
+https://github.com/user-attachments/assets/72085a45-4247-4025-b148-a9a904d53c78
+
+<sub>Real ridgehop runs on the repo's example data. A replayed Claude Code session using ridgehop is in [`docs/demo/`](docs/demo/).</sub>
 
 📝 **Read the story:** [Predicting LoRa range over real terrain with ITM, and letting your AI agent do it](https://joaquincuevas.github.io/ridgehop/posts/itm-lora-range/) · [Link Atlas](https://joaquincuevas.github.io/ridgehop/atlas/) · [Site](https://joaquincuevas.github.io/ridgehop/) · [ITM in 10 minutes](https://joaquincuevas.github.io/ridgehop/posts/itm-in-10-minutes/) · [Why the highest hill is not the best repeater site](https://joaquincuevas.github.io/ridgehop/posts/why-highest-hill-is-not-best-repeater/) · [LoRa range myths vs terrain](https://joaquincuevas.github.io/ridgehop/posts/lora-range-myths-vs-terrain/)
 
