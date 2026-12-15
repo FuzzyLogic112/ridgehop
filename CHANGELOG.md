@@ -70,7 +70,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - GLO-30 vs SRTM terrain-source comparison in `docs/accuracy.md`, with a reproducible script (#144, @flaviomartil).
 - Field-report validator rejects the same link reported twice, including swapped endpoints (#175, @flaviomartil).
 - `scripts/rangetest_to_reports.py` turns a Meshtastic Range Test CSV into validated field reports: median RSSI and SNR
-  per link, packets sent from sequence numbers per visit (#252).
+  per link, packets sent from sequence numbers per visit (#252, @exitliqllm).
 
 **Site and docs**
 
@@ -132,7 +132,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
   suggested next nodes.
 
 ### Contributors
-@ktwu1997, @TheNinoDev, @mir-ashiq, @maoji-y, @flaviomartil, @sharvilshimpi27-gif, @suirindo, @upasanaraut07, @pkray2012, @priyanshiranawat15, @aarithooda, @amirplop, @YJuDeAd, @aetsr, @qiaobochi040726-source
+@ktwu1997, @TheNinoDev, @mir-ashiq, @maoji-y, @flaviomartil, @sharvilshimpi27-gif, @suirindo, @upasanaraut07, @pkray2012, @priyanshiranawat15, @aarithooda, @amirplop, @YJuDeAd, @aetsr, @qiaobochi040726-source, @exitliqllm
 
 ## [0.2.0] - 2026-12-07
 

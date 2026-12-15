@@ -12,7 +12,7 @@
 [![Validated on 16 reports (preliminary)](https://img.shields.io/badge/validated%20on-16%20reports%20%28preliminary%29-yellow)](docs/accuracy-report.md)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-21-orange.svg?style=flat-square)](#contributors-)
+[![All Contributors](https://img.shields.io/badge/all_contributors-22-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 
 **Will your LoRa link reach? If not, where to hop.**
@@ -344,6 +344,9 @@ Há templates de PR para presets, casos do atlas, relatos de campo e traduções
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/amirplop"><img src="https://github.com/amirplop.png?size=80" width="80px" height="80px" alt="amirplop"/><br /><sub><b>amirplop</b></sub></a><br /><a href="https://github.com/Joaquincuevas/ridgehop/commits?author=amirplop" title="Tests">⚠️</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/YJuDeAd"><img src="https://github.com/YJuDeAd.png?size=80" width="80px" height="80px" alt="YJuDeAd"/><br /><sub><b>YJuDeAd</b></sub></a><br /><a href="https://github.com/Joaquincuevas/ridgehop/commits?author=YJuDeAd" title="Code">💻</a> <a href="https://github.com/Joaquincuevas/ridgehop/commits?author=YJuDeAd" title="Tests">⚠️</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/qiaobochi040726-source"><img src="https://github.com/qiaobochi040726-source.png?size=80" width="80px" height="80px" alt="qiaobochi040726-source"/><br /><sub><b>qiaobochi040726-source</b></sub></a><br /><a href="https://github.com/Joaquincuevas/ridgehop/commits?author=qiaobochi040726-source" title="Code">💻</a> <a href="https://github.com/Joaquincuevas/ridgehop/commits?author=qiaobochi040726-source" title="Tests">⚠️</a></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/exitliqllm"><img src="https://github.com/exitliqllm.png?size=80" width="80px" height="80px" alt="exitliqllm"/><br /><sub><b>exitliqllm</b></sub></a><br /><a href="https://github.com/Joaquincuevas/ridgehop/commits?author=exitliqllm" title="Code">💻</a> <a href="https://github.com/Joaquincuevas/ridgehop/commits?author=exitliqllm" title="Tests">⚠️</a> <a href="https://github.com/Joaquincuevas/ridgehop/commits?author=exitliqllm" title="Documentation">📖</a></td>
     </tr>
   </tbody>
 </table>

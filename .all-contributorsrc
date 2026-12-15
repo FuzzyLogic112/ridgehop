@@ -227,6 +227,17 @@
         "code",
         "test"
       ]
+    },
+    {
+      "login": "exitliqllm",
+      "name": "exitliqllm",
+      "avatar_url": "https://github.com/exitliqllm.png",
+      "profile": "https://github.com/exitliqllm",
+      "contributions": [
+        "code",
+        "test",
+        "doc"
+      ]
     }
   ]
 }
