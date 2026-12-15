@@ -24,9 +24,11 @@ O ridgehop é um servidor [MCP](https://modelcontextprotocol.io). Ele dá ao Cla
 do Copernicus GLO-30 (30 m) e o modelo de propagação Longley-Rice / ITM, com presets para todas as regiões e todos os
 modem presets do Meshtastic. Roda no seu computador: sem backend e sem API keys.
 
-![ridgehop respondendo a uma pergunta sobre enlace no Claude Code](docs/demo/demo.gif)
+![ridgehop verificando um enlace bloqueado e encontrando um repetidor](docs/demo/promo.gif)
 
-<sub>Uma sessão real do Claude Code usando o ridgehop, reproduzida a partir do log ([`docs/demo/`](docs/demo/)).</sub>
+https://github.com/user-attachments/assets/72085a45-4247-4025-b148-a9a904d53c78
+
+<sub>Execuções reais do ridgehop com os dados de exemplo do repositório. Uma sessão do Claude Code usando o ridgehop, reproduzida a partir do log, está em [`docs/demo/`](docs/demo/).</sub>
 
 📝 **O artigo (em inglês):** [Predicting LoRa range over real terrain with ITM, and letting your AI agent do it](https://joaquincuevas.github.io/ridgehop/posts/itm-lora-range/) · [Atlas de enlaces](https://joaquincuevas.github.io/ridgehop/pt-BR/atlas/) · [Site em português](https://joaquincuevas.github.io/ridgehop/pt-BR/) · [ITM in 10 minutes](https://joaquincuevas.github.io/ridgehop/posts/itm-in-10-minutes/) · [Why the highest hill is not the best repeater site](https://joaquincuevas.github.io/ridgehop/posts/why-highest-hill-is-not-best-repeater/) · [LoRa range myths vs terrain](https://joaquincuevas.github.io/ridgehop/posts/lora-range-myths-vs-terrain/)
 

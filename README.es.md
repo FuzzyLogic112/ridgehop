@@ -23,9 +23,11 @@ ridgehop es un servidor [MCP](https://modelcontextprotocol.io). Le da a Claude (
 de Copernicus GLO-30 (30 m) y el modelo de propagación Longley-Rice / ITM, con presets para todas las regiones y modem
 presets de Meshtastic. Corre en tu computador: no hay backend ni API keys.
 
-![ridgehop respondiendo una pregunta de enlace en Claude Code](docs/demo/demo.gif)
+![ridgehop revisando un enlace bloqueado y encontrando un repetidor](docs/demo/promo.gif)
 
-<sub>Una sesión real de Claude Code usando ridgehop, reproducida desde su log ([`docs/demo/`](docs/demo/)).</sub>
+https://github.com/user-attachments/assets/72085a45-4247-4025-b148-a9a904d53c78
+
+<sub>Ejecuciones reales de ridgehop con los datos de ejemplo del repo. Una sesión de Claude Code usando ridgehop, reproducida desde su log, está en [`docs/demo/`](docs/demo/).</sub>
 
 📝 **El artículo:** [Predecir el alcance LoRa sobre terreno real con ITM, y dejar que tu agente de IA lo haga](https://joaquincuevas.github.io/ridgehop/es/posts/itm-alcance-lora/) · [Atlas de enlaces](https://joaquincuevas.github.io/ridgehop/es/atlas/) · [Sitio](https://joaquincuevas.github.io/ridgehop/es/) · [ITM en 10 minutos](https://joaquincuevas.github.io/ridgehop/es/posts/itm-en-10-minutos/) · [Por qué el cerro más alto no es el mejor repetidor](https://joaquincuevas.github.io/ridgehop/es/posts/por-que-el-cerro-mas-alto-no-es-el-mejor-repetidor/) · [Mitos del alcance LoRa frente al terreno](https://joaquincuevas.github.io/ridgehop/es/posts/mitos-alcance-lora-vs-terreno/)
 
