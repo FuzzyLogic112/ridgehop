@@ -1,0 +1,6 @@
+node_modules/
+# Rendered video, GIF and stills: regenerate with npm run render / npm run gif
+out/
+# Captures and avatars come from real ridgehop runs: regenerate with npm run captures
+public/captures/
+public/avatars/

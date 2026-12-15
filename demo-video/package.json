@@ -1,0 +1,22 @@
+{
+  "name": "ridgehop-demo-video",
+  "private": true,
+  "description": "Promo video for ridgehop, built with Remotion. Captures in public/captures are real ridgehop output.",
+  "scripts": {
+    "studio": "remotion studio",
+    "captures": "python3 scripts/make_captures.py",
+    "render": "remotion render RidgehopDemo out/ridgehop-demo.mp4 --codec=h264 --crf=18",
+    "gif": "bash scripts/make_gif.sh"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.550",
+    "@remotion/cli": "^4.0.550",
+    "@remotion/google-fonts": "^4.0.550",
+    "@remotion/renderer": "^4.0.550",
+    "@types/react": "^19.3.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.550",
+    "typescript": "^7.0.2"
+  }
+}
