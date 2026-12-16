@@ -238,6 +238,15 @@
         "test",
         "doc"
       ]
+    },
+    {
+      "login": "atom2558",
+      "name": "atom2558",
+      "avatar_url": "https://github.com/atom2558.png",
+      "profile": "https://github.com/atom2558",
+      "contributions": [
+        "test"
+      ]
     }
   ]
 }

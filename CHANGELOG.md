@@ -107,6 +107,8 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
   10 minutes" in CONTRIBUTING (browser only, nothing to install), issue forms for presets and translations, and
   first-timers-only and GitHub contributors badges in the three READMEs. The welcome message links the walkthrough.
 - A test checks that each README's language switcher links the other translations (#177, @amirplop).
+- A test checks that `ridgehop mesh` with no nodes file, `--port` or `--host` exits with code 3, prints nothing
+  on stdout and says what to give on stderr (#200, @atom2558).
 - `typecheck` CI job: pyright (pinned, basic mode, settings in `pyproject.toml`) over `src/`, with the errors it found fixed (#45, @ktwu1997).
 
 ### Changed
@@ -132,7 +134,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
   suggested next nodes.
 
 ### Contributors
-@ktwu1997, @TheNinoDev, @mir-ashiq, @maoji-y, @flaviomartil, @sharvilshimpi27-gif, @suirindo, @upasanaraut07, @pkray2012, @priyanshiranawat15, @aarithooda, @amirplop, @YJuDeAd, @aetsr, @qiaobochi040726-source, @exitliqllm
+@ktwu1997, @TheNinoDev, @mir-ashiq, @maoji-y, @flaviomartil, @sharvilshimpi27-gif, @suirindo, @upasanaraut07, @pkray2012, @priyanshiranawat15, @aarithooda, @amirplop, @YJuDeAd, @aetsr, @qiaobochi040726-source, @exitliqllm, @atom2558
 
 ## [0.2.0] - 2026-12-07
 
