@@ -124,6 +124,8 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - ROADMAP links the tracking issues and sub-issues for pillars 2 to 4 (#241–#257) and marks the ones already done.
 
 ### Fixed
+- `check`, `repeater` and `profile` help shows A and B as `lat,lon` in decimal degrees with an example, and
+  `coverage` help does the same for `point` (#203, @mahdi-taghi).
 - `ridgehop evaluate --report` writes the chart link with forward slashes on Windows too, so it shows on GitHub
   (#265, @Kadafimuamar).
 - `ridgehop mesh` and `mesh_check` report the node number and the bad value when a node's `height_m` is not a
@@ -139,7 +141,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
   suggested next nodes.
 
 ### Contributors
-@ktwu1997, @TheNinoDev, @mir-ashiq, @maoji-y, @flaviomartil, @sharvilshimpi27-gif, @suirindo, @upasanaraut07, @pkray2012, @priyanshiranawat15, @aarithooda, @amirplop, @YJuDeAd, @aetsr, @qiaobochi040726-source, @exitliqllm, @atom2558, @Kadafimuamar
+@ktwu1997, @TheNinoDev, @mir-ashiq, @maoji-y, @flaviomartil, @sharvilshimpi27-gif, @suirindo, @upasanaraut07, @pkray2012, @priyanshiranawat15, @aarithooda, @amirplop, @YJuDeAd, @aetsr, @qiaobochi040726-source, @exitliqllm, @atom2558, @Kadafimuamar, @mahdi-taghi
 
 ## [0.2.0] - 2026-12-07
 

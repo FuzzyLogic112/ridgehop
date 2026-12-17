@@ -12,7 +12,7 @@
 [![Validated on 16 reports (preliminary)](https://img.shields.io/badge/validated%20on-16%20reports%20%28preliminary%29-yellow)](docs/accuracy-report.md)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-24-orange.svg?style=flat-square)](#contributors-)
+[![All Contributors](https://img.shields.io/badge/all_contributors-25-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 
 **Will your LoRa link reach? If not, where to hop.**
@@ -278,6 +278,7 @@ Hay plantillas de PR para presets, casos del atlas, reportes de campo y traducci
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/exitliqllm"><img src="https://github.com/exitliqllm.png?size=80" width="80px" height="80px" alt="exitliqllm"/><br /><sub><b>exitliqllm</b></sub></a><br /><a href="https://github.com/Joaquincuevas/ridgehop/commits?author=exitliqllm" title="Code">💻</a> <a href="https://github.com/Joaquincuevas/ridgehop/commits?author=exitliqllm" title="Tests">⚠️</a> <a href="https://github.com/Joaquincuevas/ridgehop/commits?author=exitliqllm" title="Documentation">📖</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/atom2558"><img src="https://github.com/atom2558.png?size=80" width="80px" height="80px" alt="atom2558"/><br /><sub><b>atom2558</b></sub></a><br /><a href="https://github.com/Joaquincuevas/ridgehop/commits?author=atom2558" title="Tests">⚠️</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/Kadafimuamar"><img src="https://github.com/Kadafimuamar.png?size=80" width="80px" height="80px" alt="Kadafimuamar"/><br /><sub><b>Kadafimuamar</b></sub></a><br /><a href="https://github.com/Joaquincuevas/ridgehop/commits?author=Kadafimuamar" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/mahdi-taghi"><img src="https://github.com/mahdi-taghi.png?size=80" width="80px" height="80px" alt="mahdi-taghi"/><br /><sub><b>mahdi-taghi</b></sub></a><br /><a href="https://github.com/Joaquincuevas/ridgehop/commits?author=mahdi-taghi" title="Code">💻</a> <a href="https://github.com/Joaquincuevas/ridgehop/commits?author=mahdi-taghi" title="Tests">⚠️</a></td>
     </tr>
   </tbody>
 </table>

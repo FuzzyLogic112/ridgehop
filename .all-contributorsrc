@@ -256,6 +256,16 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "mahdi-taghi",
+      "name": "mahdi-taghi",
+      "avatar_url": "https://github.com/mahdi-taghi.png",
+      "profile": "https://github.com/mahdi-taghi",
+      "contributions": [
+        "code",
+        "test"
+      ]
     }
   ]
 }
