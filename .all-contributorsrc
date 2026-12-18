@@ -266,6 +266,15 @@
         "code",
         "test"
       ]
+    },
+    {
+      "login": "kristianalbertyn-svg",
+      "name": "kristianalbertyn-svg",
+      "avatar_url": "https://github.com/kristianalbertyn-svg.png",
+      "profile": "https://github.com/kristianalbertyn-svg",
+      "contributions": [
+        "test"
+      ]
     }
   ]
 }

@@ -109,6 +109,8 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - A test checks that each README's language switcher links the other translations (#177, @amirplop).
 - A test checks that `ridgehop mesh` with no nodes file, `--port` or `--host` exits with code 3, prints nothing
   on stdout and says what to give on stderr (#200, @atom2558).
+- Tests check that `scripts/validate_reports.py` exits 0 on the shipped reports, exits 1 with the field path on an
+  invalid report, and adds up the counts in its summary line across several paths (#167, @kristianalbertyn-svg).
 - `typecheck` CI job: pyright (pinned, basic mode, settings in `pyproject.toml`) over `src/`, with the errors it found fixed (#45, @ktwu1997).
 
 ### Changed
@@ -141,7 +143,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
   suggested next nodes.
 
 ### Contributors
-@ktwu1997, @TheNinoDev, @mir-ashiq, @maoji-y, @flaviomartil, @sharvilshimpi27-gif, @suirindo, @upasanaraut07, @pkray2012, @priyanshiranawat15, @aarithooda, @amirplop, @YJuDeAd, @aetsr, @qiaobochi040726-source, @exitliqllm, @atom2558, @Kadafimuamar, @mahdi-taghi
+@ktwu1997, @TheNinoDev, @mir-ashiq, @maoji-y, @flaviomartil, @sharvilshimpi27-gif, @suirindo, @upasanaraut07, @pkray2012, @priyanshiranawat15, @aarithooda, @amirplop, @YJuDeAd, @aetsr, @qiaobochi040726-source, @exitliqllm, @atom2558, @Kadafimuamar, @mahdi-taghi, @kristianalbertyn-svg
 
 ## [0.2.0] - 2026-12-07
 
