@@ -275,6 +275,15 @@
       "contributions": [
         "test"
       ]
+    },
+    {
+      "login": "gardemia-desing",
+      "name": "gardemia-desing",
+      "avatar_url": "https://github.com/gardemia-desing.png",
+      "profile": "https://github.com/gardemia-desing",
+      "contributions": [
+        "translation"
+      ]
     }
   ]
 }
