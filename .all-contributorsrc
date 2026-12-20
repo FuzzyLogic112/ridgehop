@@ -293,6 +293,15 @@
       "contributions": [
         "test"
       ]
+    },
+    {
+      "login": "NginxL",
+      "name": "NginxL",
+      "avatar_url": "https://github.com/NginxL.png",
+      "profile": "https://github.com/NginxL",
+      "contributions": [
+        "test"
+      ]
     }
   ]
 }

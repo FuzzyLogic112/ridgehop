@@ -118,6 +118,8 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
   rejects `samples` outside 3–10000 (#195, @SHANNWD).
 - A test checks that `terrain.clear_cache` rejects a negative, NaN or infinite `older_than_days` and leaves the cached
   tiles untouched (#196, @RamiNoodle733).
+- A test checks that every numeric value in `presets.yaml` cites a source tag (or `TODO`), on its line or on a parent
+  block, and that every source tag is defined and used (#57, @NginxL).
 - `typecheck` CI job: pyright (pinned, basic mode, settings in `pyproject.toml`) over `src/`, with the errors it found fixed (#45, @ktwu1997).
 
 ### Changed
@@ -131,6 +133,8 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - CONTRIBUTING (all three languages), the READMEs and the PR templates say to claim an issue before working on it,
   and that `first-timers-only` issues are only for people who have never contributed to ridgehop.
 - ROADMAP links the tracking issues and sub-issues for pillars 2 to 4 (#241–#257) and marks the ones already done.
+- The READMEs (all three languages) open with what ridgehop answers and a one-command try with its real result, and
+  show the contributors badge next to the license.
 - `ridgehop tiles clear --older-than DAYS` removes tiles not used in that time (last access, or the modification time
   where the file system does not record access), and `cache_info()` (also in `ridgehop tiles list --json`) counts the
   coverage files (#64, @lumen482).
@@ -155,7 +159,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
   suggested next nodes.
 
 ### Contributors
-@ktwu1997, @TheNinoDev, @mir-ashiq, @maoji-y, @flaviomartil, @sharvilshimpi27-gif, @suirindo, @upasanaraut07, @pkray2012, @priyanshiranawat15, @aarithooda, @amirplop, @YJuDeAd, @aetsr, @qiaobochi040726-source, @exitliqllm, @atom2558, @Kadafimuamar, @mahdi-taghi, @kristianalbertyn-svg, @gardemia-desing, @RamiNoodle733
+@ktwu1997, @TheNinoDev, @mir-ashiq, @maoji-y, @flaviomartil, @sharvilshimpi27-gif, @suirindo, @upasanaraut07, @pkray2012, @priyanshiranawat15, @aarithooda, @amirplop, @YJuDeAd, @aetsr, @qiaobochi040726-source, @exitliqllm, @atom2558, @Kadafimuamar, @mahdi-taghi, @kristianalbertyn-svg, @gardemia-desing, @RamiNoodle733, @NginxL
 
 ## [0.2.0] - 2026-12-07
 
