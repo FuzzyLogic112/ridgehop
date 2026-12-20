@@ -114,6 +114,10 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
   on stdout and says what to give on stderr (#200, @atom2558).
 - Tests check that `scripts/validate_reports.py` exits 0 on the shipped reports, exits 1 with the field path on an
   invalid report, and adds up the counts in its summary line across several paths (#167, @kristianalbertyn-svg).
+- Tests check that `terrain.profiles_batch` rejects a link whose two ends are the same point and that `terrain.profile`
+  rejects `samples` outside 3–10000 (#195, @SHANNWD).
+- A test checks that `terrain.clear_cache` rejects a negative, NaN or infinite `older_than_days` and leaves the cached
+  tiles untouched (#196, @RamiNoodle733).
 - `typecheck` CI job: pyright (pinned, basic mode, settings in `pyproject.toml`) over `src/`, with the errors it found fixed (#45, @ktwu1997).
 
 ### Changed
@@ -127,6 +131,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - CONTRIBUTING (all three languages), the READMEs and the PR templates say to claim an issue before working on it,
   and that `first-timers-only` issues are only for people who have never contributed to ridgehop.
 - ROADMAP links the tracking issues and sub-issues for pillars 2 to 4 (#241–#257) and marks the ones already done.
+- `ridgehop tiles clear --older-than DAYS` removes tiles not used in that time (last access, or the modification time
+  where the file system does not record access), and `cache_info()` (also in `ridgehop tiles list --json`) counts the
+  coverage files (#64, @lumen482).
 
 ### Fixed
 - `check`, `repeater` and `profile` help shows A and B as `lat,lon` in decimal degrees with an example, and
@@ -148,7 +155,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
   suggested next nodes.
 
 ### Contributors
-@ktwu1997, @TheNinoDev, @mir-ashiq, @maoji-y, @flaviomartil, @sharvilshimpi27-gif, @suirindo, @upasanaraut07, @pkray2012, @priyanshiranawat15, @aarithooda, @amirplop, @YJuDeAd, @aetsr, @qiaobochi040726-source, @exitliqllm, @atom2558, @Kadafimuamar, @mahdi-taghi, @kristianalbertyn-svg, @gardemia-desing
+@ktwu1997, @TheNinoDev, @mir-ashiq, @maoji-y, @flaviomartil, @sharvilshimpi27-gif, @suirindo, @upasanaraut07, @pkray2012, @priyanshiranawat15, @aarithooda, @amirplop, @YJuDeAd, @aetsr, @qiaobochi040726-source, @exitliqllm, @atom2558, @Kadafimuamar, @mahdi-taghi, @kristianalbertyn-svg, @gardemia-desing, @RamiNoodle733
 
 ## [0.2.0] - 2026-12-07
 
