@@ -26,7 +26,7 @@ modem presets do Meshtastic. Roda no seu computador: sem backend e sem API keys.
 **O que ele responde**
 
 - **Este enlace funciona?** Um veredito e a margem em dB, com terreno de 30 m e o modelo ITM, não um alcance no chute.
-- **Não funciona. Onde coloco um repetidor?** Locais ordenados que fecham o enlace, ou uma cadeia de até 4 saltos.
+- **Não funciona. Onde coloco um repetidor?** Locais ordenados que fecham o enlace, ou uma cadeia de até 4 repetidores.
 - **Onde a minha malha precisa do próximo nó?** Os nós e enlaces que a malha não pode perder, e onde um nó novo ajuda mais.
 
 [![ridgehop verificando um enlace bloqueado e encontrando um repetidor](docs/demo/promo.gif)](https://github.com/user-attachments/assets/72085a45-4247-4025-b148-a9a904d53c78)

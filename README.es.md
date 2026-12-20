@@ -25,7 +25,7 @@ presets de Meshtastic. Corre en tu computador: no hay backend ni API keys.
 **Qué responde**
 
 - **¿Este enlace funciona?** Un veredicto y el margen en dB, con terreno de 30 m y el modelo ITM, no un alcance a ojo.
-- **No funciona. ¿Dónde pongo un repetidor?** Sitios ordenados que cierran el enlace, o una cadena de hasta 4 saltos.
+- **No funciona. ¿Dónde pongo un repetidor?** Sitios ordenados que cierran el enlace, o una cadena de hasta 4 repetidores.
 - **¿Dónde necesita mi malla su próximo nodo?** Los nodos y enlaces que tu malla no puede perder, y dónde un nodo nuevo ayuda más.
 
 [![ridgehop revisando un enlace bloqueado y encontrando un repetidor](docs/demo/promo.gif)](https://github.com/user-attachments/assets/72085a45-4247-4025-b148-a9a904d53c78)

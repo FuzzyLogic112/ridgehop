@@ -28,7 +28,7 @@ It runs locally: no backend, no API keys.
 **What it answers**
 
 - **Will this link work?** A verdict and the margin in dB from 30 m terrain and the ITM model, not a range guess.
-- **It won't. Where do I put a repeater?** Ranked sites that close the link, or a relay chain of up to 4 hops.
+- **It won't. Where do I put a repeater?** Ranked sites that close the link, or a relay chain of up to 4 repeaters.
 - **Where does my mesh need its next node?** The nodes and links your mesh can't lose, and where a new node helps most.
 
 [![ridgehop checking a blocked link and finding a repeater](docs/demo/promo.gif)](https://github.com/user-attachments/assets/72085a45-4247-4025-b148-a9a904d53c78)
