@@ -7,15 +7,14 @@
 [![CI](https://github.com/Joaquincuevas/ridgehop/actions/workflows/ci.yml/badge.svg)](https://github.com/Joaquincuevas/ridgehop/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/ridgehop)](https://pypi.org/project/ridgehop/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Python 3.10–3.13](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue.svg)](pyproject.toml)
-[![Good first issues](https://img.shields.io/github/issues/Joaquincuevas/ridgehop/good%20first%20issue?color=7057ff&label=good%20first%20issues)](https://github.com/Joaquincuevas/ridgehop/labels/good%20first%20issue)
-[![first-timers-only](https://img.shields.io/badge/first--timers--only-friendly-blue.svg)](https://github.com/Joaquincuevas/ridgehop/labels/first-timers-only)
-[![GitHub contributors](https://img.shields.io/github/contributors/Joaquincuevas/ridgehop)](https://github.com/Joaquincuevas/ridgehop/graphs/contributors)
-[![Validated on 16 reports (preliminary)](https://img.shields.io/badge/validated%20on-16%20reports%20%28preliminary%29-yellow)](docs/accuracy-report.md)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
 [![All Contributors](https://img.shields.io/badge/all_contributors-28-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
+[![Python 3.10–3.13](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue.svg)](pyproject.toml)
+[![Good first issues](https://img.shields.io/github/issues/Joaquincuevas/ridgehop/good%20first%20issue?color=7057ff&label=good%20first%20issues)](https://github.com/Joaquincuevas/ridgehop/labels/good%20first%20issue)
+[![first-timers-only](https://img.shields.io/badge/first--timers--only-friendly-blue.svg)](https://github.com/Joaquincuevas/ridgehop/labels/first-timers-only)
+[![Validated on 16 reports (preliminary)](https://img.shields.io/badge/validated%20on-16%20reports%20%28preliminary%29-yellow)](docs/accuracy-report.md)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 **Will your LoRa link reach? If not, where to hop.**
 
@@ -26,11 +25,28 @@ ridgehop is an [MCP](https://modelcontextprotocol.io) server. It gives Claude (o
 terrain (30 m) and the Longley-Rice / ITM propagation model, with presets for every Meshtastic region and modem preset.
 It runs locally: no backend, no API keys.
 
+**What it answers**
+
+- **Will this link work?** A verdict and the margin in dB from 30 m terrain and the ITM model, not a range guess.
+- **It won't. Where do I put a repeater?** Ranked sites that close the link, or a relay chain of up to 4 hops.
+- **Where does my mesh need its next node?** The nodes and links your mesh can't lose, and where a new node helps most.
+
 [![ridgehop checking a blocked link and finding a repeater](docs/demo/promo.gif)](https://github.com/user-attachments/assets/72085a45-4247-4025-b148-a9a904d53c78)
 
 ▶ [Watch the full 47 s demo](https://github.com/user-attachments/assets/72085a45-4247-4025-b148-a9a904d53c78)
 
 <sub>Real ridgehop runs on the repo's example data. A replayed Claude Code session using ridgehop is in [`docs/demo/`](docs/demo/).</sub>
+
+### Try it in one command
+
+```bash
+uvx ridgehop check -33.4261,-70.6106 -33.3497,-70.5178 --preset meshtastic/ANZ/LONG_FAST
+```
+
+Needs only [uv](https://docs.astral.sh/uv/). Two points in Santiago, Chile: the answer is `UNREACHABLE`, −20.1 dB, with
+the terrain 157 m above the line of sight. Swap `check` for `repeater` to see where to hop: a 1,314 m peak gives both
+hops more than +44 dB. The first run downloads about 40 MB of terrain, cached after that. To ask your agent instead:
+`claude mcp add ridgehop -- uvx ridgehop` (other clients in [Setup](#setup)).
 
 📝 **Read the story:** [Predicting LoRa range over real terrain with ITM, and letting your AI agent do it](https://joaquincuevas.github.io/ridgehop/posts/itm-lora-range/) · [Link Atlas](https://joaquincuevas.github.io/ridgehop/atlas/) · [Site](https://joaquincuevas.github.io/ridgehop/) · [ITM in 10 minutes](https://joaquincuevas.github.io/ridgehop/posts/itm-in-10-minutes/) · [Why the highest hill is not the best repeater site](https://joaquincuevas.github.io/ridgehop/posts/why-highest-hill-is-not-best-repeater/) · [LoRa range myths vs terrain](https://joaquincuevas.github.io/ridgehop/posts/lora-range-myths-vs-terrain/)
 
