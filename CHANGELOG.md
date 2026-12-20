@@ -118,6 +118,8 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
   rejects `samples` outside 3–10000 (#195, @SHANNWD).
 - A test checks that `terrain.clear_cache` rejects a negative, NaN or infinite `older_than_days` and leaves the cached
   tiles untouched (#196, @RamiNoodle733).
+- Tests check that `terrain.elevation` returns an empty array for empty input, rejects coordinates past ±90/±180
+  before reading any tile, and accepts the exact bounds (#194, @lumen482).
 - A test checks that every numeric value in `presets.yaml` cites a source tag (or `TODO`), on its line or on a parent
   block, and that every source tag is defined and used (#57, @NginxL).
 - `typecheck` CI job: pyright (pinned, basic mode, settings in `pyproject.toml`) over `src/`, with the errors it found fixed (#45, @ktwu1997).
